@@ -33,15 +33,15 @@ public class GuildConfig
 	public string? LoggingCulture { get; set; }
 	
 	public string? CustomNickname { get; set; }
+
+	public ulong? LogDefault { get; set; }
+
+	public ulong? LogCritical { get; set; }
 }
 
 [UsedImplicitly]
 public class GuardConfig
 {
-	public required ulong LogDefault { get; set; }
-	
-	public required ulong LogCritical { get; set; }
-	
 	public ulong? HoneyPotChannelId { get; set; }
 
 	public string[] AntispamExceptions { get; set; } = [];

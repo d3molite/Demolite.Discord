@@ -12,9 +12,10 @@ namespace Demolite.Discord.Logging.Tests.Services;
 [TestClass]
 public class LoggingServiceTests
 {
-	private const ulong GuardedGuildId = 1;
-	private const ulong UnguardedGuildId = 2;
+	private const ulong LoggedGuildId = 1;
+	private const ulong UnloggedGuildId = 2;
 	private const ulong UnknownGuildId = 3;
+	private const ulong CriticalOnlyGuildId = 4;
 	private const ulong DefaultChannelId = 10;
 	private const ulong CriticalChannelId = 20;
 	private const ulong MessageChannelId = 55;
@@ -22,7 +23,7 @@ public class LoggingServiceTests
 
 	private ILogChannelRepository _repository = null!;
 	private ILogMessageBuilder _messageBuilder = null!;
-	private GuildConfig _guardedGuild = null!;
+	private GuildConfig _loggedGuild = null!;
 	private LoggingService _service = null!;
 
 	[TestInitialize]
@@ -32,50 +33,60 @@ public class LoggingServiceTests
 		_messageBuilder = Substitute.For<ILogMessageBuilder>();
 		_messageBuilder.Build(Arg.Any<EmbedProperties>(), Arg.Any<string?>()).Returns([new MessageProperties()]);
 
-		_guardedGuild = new GuildConfig
+		_loggedGuild = new GuildConfig
 		{
-			Id = GuardedGuildId,
-			Name = "Guarded",
-			GuardConfig = new GuardConfig { LogDefault = DefaultChannelId, LogCritical = CriticalChannelId }
+			Id = LoggedGuildId,
+			Name = "Logged",
+			LogDefault = DefaultChannelId,
+			LogCritical = CriticalChannelId
 		};
 
 		var guildConfigs = new Dictionary<ulong, GuildConfig>
 		{
-			[GuardedGuildId] = _guardedGuild,
-			[UnguardedGuildId] = new() { Id = UnguardedGuildId, Name = "Unguarded" }
+			[LoggedGuildId] = _loggedGuild,
+			[UnloggedGuildId] = new() { Id = UnloggedGuildId, Name = "Unlogged" },
+			[CriticalOnlyGuildId] = new() { Id = CriticalOnlyGuildId, Name = "Critical only", LogCritical = CriticalChannelId }
 		};
 
 		_service = new LoggingService(guildConfigs, new ChannelMessageCache(), _messageBuilder, _repository);
 	}
 
 	[TestMethod]
-	public async Task LogDefault_GuildWithGuardConfig_SendsToDefaultChannel()
+	public async Task LogDefault_GuildWithLogChannels_SendsToDefaultChannel()
 	{
-		await _service.LogDefault(GuardedGuildId, [new EmbedProperties()]);
+		await _service.LogDefault(LoggedGuildId, [new EmbedProperties()]);
 
 		await _repository.Received(1).SendMessageAsync(DefaultChannelId, Arg.Any<MessageProperties>());
 	}
 
 	[TestMethod]
-	public async Task LogCritical_GuildWithGuardConfig_SendsToCriticalChannel()
+	public async Task LogCritical_GuildWithLogChannels_SendsToCriticalChannel()
 	{
-		await _service.LogCritical(GuardedGuildId, [new EmbedProperties()]);
+		await _service.LogCritical(LoggedGuildId, [new EmbedProperties()]);
 
 		await _repository.Received(1).SendMessageAsync(CriticalChannelId, Arg.Any<MessageProperties>());
 	}
 
 	[TestMethod]
-	public async Task LogDefault_GuildWithoutGuardConfig_SendsNothing()
+	public async Task LogDefault_GuildWithoutLogChannels_SendsNothing()
 	{
-		await _service.LogDefault(UnguardedGuildId, [new EmbedProperties()]);
+		await _service.LogDefault(UnloggedGuildId, [new EmbedProperties()]);
 
 		await _repository.DidNotReceiveWithAnyArgs().SendMessageAsync(default, null!);
 	}
 
 	[TestMethod]
-	public async Task LogCritical_GuildWithoutGuardConfig_SendsNothing()
+	public async Task LogCritical_GuildWithoutLogChannels_SendsNothing()
 	{
-		await _service.LogCritical(UnguardedGuildId, [new EmbedProperties()]);
+		await _service.LogCritical(UnloggedGuildId, [new EmbedProperties()]);
+
+		await _repository.DidNotReceiveWithAnyArgs().SendMessageAsync(default, null!);
+	}
+
+	[TestMethod]
+	public async Task LogDefault_GuildWithOnlyCriticalChannel_SendsNothing()
+	{
+		await _service.LogDefault(CriticalOnlyGuildId, [new EmbedProperties()]);
 
 		await _repository.DidNotReceiveWithAnyArgs().SendMessageAsync(default, null!);
 	}
@@ -91,7 +102,7 @@ public class LoggingServiceTests
 	[TestMethod]
 	public async Task LogMessageDeleted_MessageNotInCache_LogsContentUnknownWithChannel()
 	{
-		await _service.LogMessageDeleted(GuardedGuildId, MessageChannelId, MessageId);
+		await _service.LogMessageDeleted(LoggedGuildId, MessageChannelId, MessageId);
 
 		CollectionAssert.AreEqual(
 			new[] { $"A message was deleted in <#{MessageChannelId}> but the content could not be retrieved from cache." },
@@ -101,9 +112,9 @@ public class LoggingServiceTests
 	[TestMethod]
 	public async Task LogMessageDeleted_MessageNotInCacheAndGermanCulture_LogsGermanContentUnknown()
 	{
-		_guardedGuild.LoggingCulture = "de";
+		_loggedGuild.LoggingCulture = "de";
 
-		await _service.LogMessageDeleted(GuardedGuildId, MessageChannelId, MessageId);
+		await _service.LogMessageDeleted(LoggedGuildId, MessageChannelId, MessageId);
 
 		CollectionAssert.AreEqual(
 			new[] { $"Eine Nachricht wurde in <#{MessageChannelId}> gelöscht, aber der Inhalt konnte nicht aus dem Cache geladen werden." },
@@ -123,7 +134,7 @@ public class LoggingServiceTests
 				"A message by user Alice (<@500>) has been edited.",
 				"The content could not be retrieved from cache.",
 				"new text",
-				$"[Link to message](https://discord.com/channels/{GuardedGuildId}/{MessageChannelId}/{MessageId})"
+				$"[Link to message](https://discord.com/channels/{LoggedGuildId}/{MessageChannelId}/{MessageId})"
 			},
 			LoggedFieldValues());
 	}
@@ -145,7 +156,7 @@ public class LoggingServiceTests
 	{
 		var user = Message().ByAuthor(500, "Alice").Build().Author;
 
-		await _service.LogTimeoutFailed(GuardedGuildId, user, "Missing Permissions");
+		await _service.LogTimeoutFailed(LoggedGuildId, user, "Missing Permissions");
 
 		CollectionAssert.AreEqual(
 			new[] { "User Alice (<@500>) could not be timed out. Reason: Missing Permissions" },
@@ -158,7 +169,7 @@ public class LoggingServiceTests
 	{
 		var user = Message().ByAuthor(500, "Alice").Build().Author;
 
-		await _service.LogSpamDeletionFailed(GuardedGuildId, user, MessageChannelId, "Unknown Channel");
+		await _service.LogSpamDeletionFailed(LoggedGuildId, user, MessageChannelId, "Unknown Channel");
 
 		CollectionAssert.AreEqual(
 			new[] { $"Spam messages by user Alice (<@500>) in <#{MessageChannelId}> could not be deleted. Reason: Unknown Channel" },
@@ -171,7 +182,7 @@ public class LoggingServiceTests
 	{
 		var user = Message().ByAuthor(500, "Alice").Build().Author;
 
-		await _service.LogUserBannedBySync(GuardedGuildId, user, "Alpha");
+		await _service.LogUserBannedBySync(LoggedGuildId, user, "Alpha");
 
 		CollectionAssert.AreEqual(
 			new[] { "User Alice (<@500>) has been banned from the server.", "Ban synced from Guild: Alpha" },
@@ -183,7 +194,7 @@ public class LoggingServiceTests
 	{
 		var user = Message().ByAuthor(500, "Alice").Build().Author;
 
-		await _service.LogUserUnbannedBySync(GuardedGuildId, user, "Alpha");
+		await _service.LogUserUnbannedBySync(LoggedGuildId, user, "Alpha");
 
 		CollectionAssert.AreEqual(
 			new[] { "User Alice (<@500>) has been unbanned.", "Unban synced from Guild: Alpha" },
@@ -195,7 +206,7 @@ public class LoggingServiceTests
 	{
 		var user = Message().ByAuthor(500, "Alice").Build().Author;
 
-		await _service.LogBanSyncFailed(GuardedGuildId, user, "Alpha", "Missing Permissions");
+		await _service.LogBanSyncFailed(LoggedGuildId, user, "Alpha", "Missing Permissions");
 
 		CollectionAssert.AreEqual(
 			new[] { "The ban of user Alice (<@500>) from Alpha could not be synced. Reason: Missing Permissions" },
@@ -206,7 +217,7 @@ public class LoggingServiceTests
 	[TestMethod]
 	public async Task LogNicknameFailed_AnyFailure_LogsNicknameAndReasonInRed()
 	{
-		await _service.LogNicknameFailed(GuardedGuildId, "Guard", "Missing Permissions");
+		await _service.LogNicknameFailed(LoggedGuildId, "Guard", "Missing Permissions");
 
 		CollectionAssert.AreEqual(
 			new[] { "The nickname \"Guard\" could not be set. Reason: Missing Permissions" },
@@ -217,7 +228,7 @@ public class LoggingServiceTests
 	[TestMethod]
 	public async Task LogNicknameResetFailed_AnyFailure_LogsResetAndReasonInRed()
 	{
-		await _service.LogNicknameResetFailed(GuardedGuildId, "Missing Permissions");
+		await _service.LogNicknameResetFailed(LoggedGuildId, "Missing Permissions");
 
 		CollectionAssert.AreEqual(
 			new[] { "The nickname could not be reset. Reason: Missing Permissions" },
@@ -226,7 +237,7 @@ public class LoggingServiceTests
 	}
 
 	private static TestMessageBuilder Message()
-		=> new TestMessageBuilder().InGuild(GuardedGuildId).InChannel(MessageChannelId).WithId(MessageId);
+		=> new TestMessageBuilder().InGuild(LoggedGuildId).InChannel(MessageChannelId).WithId(MessageId);
 
 	/// <summary>
 	/// Returns the last embed handed to the message builder.

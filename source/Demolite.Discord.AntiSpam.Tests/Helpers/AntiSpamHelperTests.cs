@@ -39,8 +39,6 @@ public class AntiSpamHelperTests
 				Name = "Guild",
 				GuardConfig = new GuardConfig
 				{
-					LogDefault = 10,
-					LogCritical = 20,
 					HoneyPotChannelId = HoneypotChannelId,
 					AntispamExceptions = ["!ok"]
 				}

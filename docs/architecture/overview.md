@@ -45,7 +45,8 @@ Within a feature project:
    - id and name
    - language for texts
    - nickname of the bot
-   - guard section: default log channel, critical log channel, honeypot channel, anti-spam exception prefixes
+   - default log channel and critical log channel, optional, shared by both bots
+   - guard section: honeypot channel, anti-spam exception prefixes
    - tools section: voice trigger channel, rename allowed, voice delete delay, feedback channel
 
 ### Secrets
