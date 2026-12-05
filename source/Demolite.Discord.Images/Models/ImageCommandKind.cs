@@ -12,5 +12,6 @@ public enum ImageCommandKind
 	Mandala,
 	Memeify,
 	Squoosh,
-	Squooshing
+	Squooshing,
+	Undo
 }

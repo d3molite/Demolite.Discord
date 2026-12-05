@@ -29,6 +29,13 @@ public static class ImageNotices
 		ImageErrors.InvalidOption => Resources.GetResource(_ => ImageResources.Body_Notice_InvalidOption, culture),
 		ImageErrors.ResultTooLarge => Resources.GetResource(_ => ImageResources.Body_Notice_ResultTooLarge, culture),
 		ImageErrors.PostFailed => Resources.GetResource(_ => ImageResources.Body_Notice_PostFailed, culture),
+		ImageErrors.NoBotImage => Resources.GetResource(_ => ImageResources.Body_Notice_NoBotImage, culture),
+		ImageErrors.UndoFailed => Resources.GetResource(_ => ImageResources.Body_Notice_UndoFailed, culture),
 		_ => Resources.GetResource(_ => ImageResources.Body_Notice_Unreadable, culture)
 	};
+
+	/// <summary>
+	/// Returns the notice text that the image was removed.
+	/// </summary>
+	public static string UndoneText(string? culture) => Resources.GetResource(_ => ImageResources.Body_Notice_Undone, culture);
 }

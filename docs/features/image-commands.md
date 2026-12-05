@@ -19,6 +19,7 @@ The commands are available in every configured guild.
 | `/memeify text [grid]` | Builds a name meme grid from the image halves | any image |
 | `/squoosh [scale] [strength]` | Squeezes the image with content aware scaling | any image |
 | `/squooshing [scale] [strength]` | Animates the squeezing step by step | still images only |
+| `/undo` | Removes the newest edited image of the bot | edited images of the bot |
 
 ## Finding the image
 
@@ -123,6 +124,13 @@ The commands are available in every configured guild.
 9. If the third try is still too large, the user gets the notice that the result is too large.
 10. The upload limit is the one Discord sends with the command. It depends on the guild's boost level.
 
+### Undo
+1. Anyone can use `/undo`.
+2. The bot looks at the last 10 messages in the channel, newest first.
+3. It removes the newest message that the bot posted as the result of an image command and that has an image attached. Other messages of the bot are skipped.
+4. Each `/undo` removes one image. Running it again removes the next older one.
+5. The user gets a private notice that the image was removed.
+
 ## Output
 
 1. Animated images, including animated WebP, are posted as GIF. `/squooshing` always posts a GIF.
@@ -139,6 +147,8 @@ The user gets a private notice when:
 5. the image cannot be downloaded or read
 6. the result is too large to post
 7. the result cannot be posted for another reason
+8. `/undo` finds no edited image of the bot in the last 10 messages
+9. `/undo` cannot remove the image
 
 ## Language
 

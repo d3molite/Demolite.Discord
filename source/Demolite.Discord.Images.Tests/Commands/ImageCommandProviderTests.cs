@@ -15,7 +15,7 @@ public class ImageCommandProviderTests
 		var commands = _provider.CommandsFor(Guild(null)).Select(command => command.Name).ToArray();
 
 		CollectionAssert.AreEquivalent(
-			new[] { "waaw", "woow", "haah", "hooh", "reverse", "gifspeed", "needsmorejpeg", "mandala", "memeify", "squoosh", "squooshing" },
+			new[] { "waaw", "woow", "haah", "hooh", "reverse", "gifspeed", "needsmorejpeg", "mandala", "memeify", "squoosh", "squooshing", "undo" },
 			commands);
 	}
 

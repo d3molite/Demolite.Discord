@@ -12,4 +12,6 @@ public static class ImageErrors
 	public const string InvalidOption = "Image.InvalidOption";
 	public const string ResultTooLarge = "Image.ResultTooLarge";
 	public const string PostFailed = "Image.PostFailed";
+	public const string NoBotImage = "Image.NoBotImage";
+	public const string UndoFailed = "Image.UndoFailed";
 }

@@ -96,4 +96,16 @@
     <data name="Body_Notice_PostFailed" xml:space="preserve">
         <value>Das Bild konnte nicht gepostet werden.</value>
     </data>
+    <data name="Body_Command_Undo" xml:space="preserve">
+        <value>Entfernt das neueste bearbeitete Bild des Bots</value>
+    </data>
+    <data name="Body_Notice_NoBotImage" xml:space="preserve">
+        <value>Kein bearbeitetes Bild des Bots in den letzten 10 Nachrichten gefunden.</value>
+    </data>
+    <data name="Body_Notice_UndoFailed" xml:space="preserve">
+        <value>Das Bild konnte nicht entfernt werden.</value>
+    </data>
+    <data name="Body_Notice_Undone" xml:space="preserve">
+        <value>Das Bild wurde entfernt.</value>
+    </data>
 </root>

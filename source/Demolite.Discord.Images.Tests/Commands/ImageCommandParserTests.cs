@@ -18,6 +18,7 @@ public class ImageCommandParserTests
 	[DataRow("memeify", ImageCommandKind.Memeify)]
 	[DataRow("squoosh", ImageCommandKind.Squoosh)]
 	[DataRow("squooshing", ImageCommandKind.Squooshing)]
+	[DataRow("undo", ImageCommandKind.Undo)]
 	public void TryParse_KnownName_ReturnsCommandKind(string name, ImageCommandKind kind)
 	{
 		var parsed = ImageCommandParser.TryParse(name, new Dictionary<string, string>(), out var command);

@@ -1,3 +1,4 @@
+using NetCord;
 using NetCord.Gateway;
 using NetCord.JsonModels;
 using NetCord.Rest;
@@ -16,6 +17,7 @@ public sealed class TestMessageBuilder
 	private ulong _channelId = 55;
 	private ulong _messageId = 99;
 	private ulong _authorId = 500;
+	private ulong? _applicationId;
 	private string _authorName = "Author";
 	private string _content = string.Empty;
 
@@ -53,6 +55,15 @@ public sealed class TestMessageBuilder
 	{
 		_authorId = authorId;
 		_authorName = authorName;
+		return this;
+	}
+
+	/// <summary>
+	/// Marks the message as the response of the application to a slash command.
+	/// </summary>
+	public TestMessageBuilder AsCommandResponseOf(ulong applicationId)
+	{
+		_applicationId = applicationId;
 		return this;
 	}
 
@@ -130,9 +141,20 @@ public sealed class TestMessageBuilder
 				Stickers = [.._stickers],
 				Embeds = [.._embeds],
 				MentionedUsers = [],
-				MentionedRoleIds = []
+				MentionedRoleIds = [],
+				ApplicationId = _applicationId,
+				InteractionMetadata = _applicationId is null ? null : CommandMetadata()
 			},
 			null,
 			null,
 			RestClient);
+
+	private JsonMessageInteractionMetadata CommandMetadata()
+		=> new()
+		{
+			Id = _messageId + 1,
+			Type = InteractionType.ApplicationCommand,
+			User = new JsonUser { Id = _authorId, Username = _authorName },
+			AuthorizingIntegrationOwners = new Dictionary<ApplicationIntegrationType, ulong>()
+		};
 }

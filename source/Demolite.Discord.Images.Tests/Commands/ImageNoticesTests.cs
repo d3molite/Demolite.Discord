@@ -18,9 +18,19 @@ public class ImageNoticesTests
 	[DataRow("Discord.Rejected", "The image could not be downloaded or read.")]
 	[DataRow(ImageErrors.ResultTooLarge, "The result is too large to post.")]
 	[DataRow(ImageErrors.PostFailed, "The image could not be posted.")]
+	[DataRow(ImageErrors.NoBotImage, "No edited image of the bot found in the last 10 messages.")]
+	[DataRow(ImageErrors.UndoFailed, "The image could not be removed.")]
 	public void TextFor_AnyError_ReturnsEnglishNotice(string code, string expected)
 	{
 		Assert.AreEqual(expected, ImageNotices.TextFor(code, null));
+	}
+
+	[TestMethod]
+	[DataRow(null, "The image was removed.")]
+	[DataRow("de", "Das Bild wurde entfernt.")]
+	public void UndoneText_AnyLanguage_ReturnsRemovedNotice(string? culture, string expected)
+	{
+		Assert.AreEqual(expected, ImageNotices.UndoneText(culture));
 	}
 
 	[TestMethod]

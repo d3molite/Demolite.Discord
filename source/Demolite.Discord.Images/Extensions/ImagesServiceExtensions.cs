@@ -36,6 +36,7 @@ public static class ImagesServiceExtensions
 		collection.AddSingleton<ISquooshingEffect, SquooshingEffect>();
 		collection.AddSingleton<ImageEffects>();
 		collection.AddSingleton<IImageCommandService, ImageCommandService>();
+		collection.AddSingleton<IImageUndoService, ImageUndoService>();
 		collection.AddGuildCommands<ImageCommandProvider>();
 		collection.AddGatewayHandler<ImageCommandInteractionHandler>();
 	}

@@ -28,7 +28,25 @@ public sealed class ChannelMessageRepository(RestClient restClient) : IChannelMe
 		}
 		catch (RestException exception)
 		{
-			return Result<IReadOnlyList<RestMessage>>.Failure(new Error("Discord.Rejected", exception.Message, exception));
+			return Result<IReadOnlyList<RestMessage>>.Failure(Rejected(exception));
 		}
 	}
+
+	/// <summary>
+	/// Deletes the message from the channel. Fails when Discord rejects the request.
+	/// </summary>
+	public async Task<Result> DeleteMessageAsync(ulong channelId, ulong messageId)
+	{
+		try
+		{
+			await restClient.DeleteMessageAsync(channelId, messageId);
+			return Result.Success();
+		}
+		catch (RestException exception)
+		{
+			return Result.Failure(Rejected(exception));
+		}
+	}
+
+	private static Error Rejected(RestException exception) => new("Discord.Rejected", exception.Message, exception);
 }

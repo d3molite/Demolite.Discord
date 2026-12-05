@@ -24,6 +24,7 @@ public static class ImageCommandNames
 		[ImageCommandKind.Mandala] = "mandala",
 		[ImageCommandKind.Memeify] = "memeify",
 		[ImageCommandKind.Squoosh] = "squoosh",
-		[ImageCommandKind.Squooshing] = "squooshing"
+		[ImageCommandKind.Squooshing] = "squooshing",
+		[ImageCommandKind.Undo] = "undo"
 	};
 }

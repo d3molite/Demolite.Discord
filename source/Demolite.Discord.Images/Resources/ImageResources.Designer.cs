@@ -281,6 +281,42 @@ namespace Demolite.Discord.Images.Resources {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Removes the newest edited image of the bot.
+        /// </summary>
+        public static string Body_Command_Undo {
+            get {
+                return ResourceManager.GetString("Body_Command_Undo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No edited image of the bot found in the last 10 messages..
+        /// </summary>
+        public static string Body_Notice_NoBotImage {
+            get {
+                return ResourceManager.GetString("Body_Notice_NoBotImage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The image could not be removed..
+        /// </summary>
+        public static string Body_Notice_UndoFailed {
+            get {
+                return ResourceManager.GetString("Body_Notice_UndoFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The image was removed..
+        /// </summary>
+        public static string Body_Notice_Undone {
+            get {
+                return ResourceManager.GetString("Body_Notice_Undone", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The image could not be posted..
         /// </summary>
         public static string Body_Notice_PostFailed {

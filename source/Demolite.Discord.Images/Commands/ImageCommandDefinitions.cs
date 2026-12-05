@@ -32,6 +32,7 @@ public static class ImageCommandDefinitions
 		ImageCommandKind.Mandala => Resources.GetResource(_ => ImageResources.Body_Command_Mandala, culture),
 		ImageCommandKind.Squoosh => Resources.GetResource(_ => ImageResources.Body_Command_Squoosh, culture),
 		ImageCommandKind.Squooshing => Resources.GetResource(_ => ImageResources.Body_Command_Squooshing, culture),
+		ImageCommandKind.Undo => Resources.GetResource(_ => ImageResources.Body_Command_Undo, culture),
 		_ => Resources.GetResource(_ => ImageResources.Body_Command_Memeify, culture)
 	};
 

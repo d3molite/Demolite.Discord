@@ -13,7 +13,8 @@ namespace Demolite.Discord.Images.Handlers;
 
 public sealed class ImageCommandInteractionHandler(
 	Dictionary<ulong, GuildConfig> guildConfigs,
-	IImageCommandService commandService) : IInteractionCreateGatewayHandler
+	IImageCommandService commandService,
+	IImageUndoService undoService) : IInteractionCreateGatewayHandler
 {
 	private const int RequestEntityTooLargeCode = 40005;
 
@@ -31,12 +32,32 @@ public sealed class ImageCommandInteractionHandler(
 			return;
 
 		var culture = guildConfigs.GetLoggingCulture(guildId);
+
+		if (command.Kind == ImageCommandKind.Undo)
+		{
+			await UndoAsync(slashCommand, culture);
+			return;
+		}
+
 		await slashCommand.SendResponseAsync(InteractionCallback.DeferredMessage());
 
 		var errorCode = await RunAndPostAsync(slashCommand, command);
 
 		if (errorCode is not null)
 			await ReplaceWithNoticeAsync(slashCommand, errorCode, culture);
+	}
+
+	/// <summary>
+	/// Removes the newest edited image of the bot and tells the user the outcome privately.
+	/// </summary>
+	private async Task UndoAsync(SlashCommandInteraction slashCommand, string? culture)
+	{
+		await slashCommand.SendResponseAsync(InteractionCallback.DeferredMessage(MessageFlags.Ephemeral));
+
+		var result = await undoService.UndoAsync(slashCommand.Channel.Id, slashCommand.ApplicationId);
+		var text = result.IsSuccess ? ImageNotices.UndoneText(culture) : ImageNotices.TextFor(result.Error!.Code, culture);
+
+		await slashCommand.ModifyResponseAsync(message => message.Content = text);
 	}
 
 	/// <summary>
