@@ -7,6 +7,11 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <None Update="Fonts\BebasNeue-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
+      <None Update="Fonts\OFL.txt" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <ItemGroup>
       <ProjectReference Include="..\Demolite.Discord.Core\Demolite.Discord.Core.csproj" />
     </ItemGroup>
 

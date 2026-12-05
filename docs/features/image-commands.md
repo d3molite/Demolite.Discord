@@ -90,7 +90,7 @@ The commands are available in every configured guild.
 6. Grid 2 shows A, B in the first row and D, E in the second row.
 7. Grid 3 shows A, B, C in the first row and D, E in the second row. The other 4 places get 4 different panels picked at random from F to P.
 8. Grid 4 shows A to E first, then F to P in random order.
-9. Captions are black bold text on a white bar below each panel. The font is Roboto Bold. A caption that is too wide for its panel is drawn smaller until it fits.
+9. Captions are black text on a white bar below each panel. The font is Bebas Neue, which shows all letters as capitals. A caption that is too wide for its panel is drawn smaller until it fits.
 10. The whole grid is at most 1920 pixels wide.
 11. Animations are processed frame by frame. All panels play together.
 

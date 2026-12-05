@@ -23,5 +23,7 @@ public static class ImagesServiceExtensions
 		collection.AddSingleton<ISpeedEffect, SpeedEffect>();
 		collection.AddSingleton<IJpegEffect, JpegEffect>();
 		collection.AddSingleton<IMandalaEffect, MandalaEffect>();
+		collection.AddSingleton<IMemeLayout>(_ => new MemeLayout(Random.Shared));
+		collection.AddSingleton<IMemeEffect, MemeEffect>();
 	}
 }
