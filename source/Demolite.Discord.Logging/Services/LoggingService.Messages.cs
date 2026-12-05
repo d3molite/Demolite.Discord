@@ -19,36 +19,36 @@ public partial class LoggingService
 	{
 		var culture = GetLoggingCulture(guildId);
 
-		var messageDeleted = Resources.GetResource(_ => LoggingResource.Body_MessageDeleted_NotFound)
-			.Format(channelId);
+		var fields = cache.TryRemove(channelId, messageId, out var message)
+			? DeletedMessageFields(message, channelId, culture)
+			: [UnknownDeletedMessageField(channelId, culture)];
 
-		var messageInfo = $"A message was deleted in channel <#{channelId}>.";
+		await LogCritical(guildId, [fields.ToArray().CreateLogEmbed()]);
+	}
 
-		if (cache.TryRemove(channelId, messageId, out var message))
-		{
-			messageDeleted = message.Content;
-
-			messageInfo = Resources.GetResource(_ => LoggingResource.Body_MessageDeleted, culture)
-				.Format(message.Author.EmbedUser(), channelId);
-		}
-
+	/// <summary>
+	/// Creates the fields for a deleted message that is in the cache: author, channel, content and attachments.
+	/// </summary>
+	private static List<JsonEmbedField> DeletedMessageFields(Message message, ulong channelId, string? culture)
+	{
 		List<JsonEmbedField> fields =
 		[
 			new()
 			{
 				Name = Resources.GetResource(_ => LoggingResource.Header_MessageDeleted, culture),
-				Value = messageInfo,
+				Value = Resources.GetResource(_ => LoggingResource.Body_MessageDeleted, culture)
+					.Format(message.Author.EmbedUser(), channelId),
 				Inline = false
 			},
 			new()
 			{
 				Name = Resources.GetResource(_ => LoggingResource.Header_Content, culture),
-				Value = messageDeleted,
+				Value = message.Content,
 				Inline = false
 			}
 		];
 
-		if (message?.Attachments.Count > 0)
+		if (message.Attachments.Count > 0)
 		{
 			fields.Add(new JsonEmbedField
 			{
@@ -58,8 +58,19 @@ public partial class LoggingService
 			});
 		}
 
-		await LogCritical(guildId, [fields.ToArray().CreateLogEmbed()]);
+		return fields;
 	}
+
+	/// <summary>
+	/// Creates the field for a deleted message that is not in the cache. It says the content is unknown and names the channel.
+	/// </summary>
+	private static JsonEmbedField UnknownDeletedMessageField(ulong channelId, string? culture)
+		=> new()
+		{
+			Name = Resources.GetResource(_ => LoggingResource.Header_MessageDeleted, culture),
+			Value = Resources.GetResource(_ => LoggingResource.Body_MessageDeleted_NotFound, culture).Format(channelId),
+			Inline = false
+		};
 
 	public async Task LogMessagesDeleted(ulong guildId, ulong channelId, IReadOnlyList<ulong> messageIds)
 	{
@@ -143,9 +154,6 @@ public partial class LoggingService
 
 	public async Task LogMessageUpdated(Message editedMessage)
 	{
-		if (editedMessage.Author.Id == gatewayClient.Id)
-			return;
-
 		if (!cache.TryGet(editedMessage.ChannelId, editedMessage.Id, out var originalMessage))
 		{
 			if (!IsRecentEdit(editedMessage))
