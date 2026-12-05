@@ -1,5 +1,6 @@
 using Demolite.Discord.Images.Effects;
 using Demolite.Discord.Images.Interfaces;
+using Demolite.Discord.Images.Models;
 using Demolite.Discord.Images.Repositories;
 using Demolite.Discord.Images.Services;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,5 +26,7 @@ public static class ImagesServiceExtensions
 		collection.AddSingleton<IMandalaEffect, MandalaEffect>();
 		collection.AddSingleton<IMemeLayout>(_ => new MemeLayout(Random.Shared));
 		collection.AddSingleton<IMemeEffect, MemeEffect>();
+		collection.AddSingleton<ImageEffects>();
+		collection.AddTransient<IImageCommandService, ImageCommandService>();
 	}
 }
