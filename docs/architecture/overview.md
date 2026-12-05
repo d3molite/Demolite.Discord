@@ -8,9 +8,10 @@ Each host is a separate bot with its own Discord token. A host picks the feature
 |---|---|
 | GuildGuard | Logging, Anti-Spam, Ban Sync, Bot Identity |
 | GuildTools | Voice Channels, Feedback, Bot Identity |
+| EggBot | Image Commands, Bot Identity |
 | Test | All features, for manual testing on Discord |
 
-GuildGuard and GuildTools run as Docker containers, one compose file per host.
+GuildGuard, GuildTools and EggBot run as Docker containers, one compose file per host.
 
 ## Projects
 
@@ -25,6 +26,7 @@ Each feature lives in its own project. A feature project offers one registration
 | BanSync | Ban Sync | Core, Logging |
 | Voice | Voice Channels | Core |
 | Feedback | Feedback | Core, Logging |
+| Images | Image Commands | Core |
 
 Each feature project has a matching test project.
 
