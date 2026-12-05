@@ -1,16 +1,17 @@
 using System.Resources;
 using Demolite.Discord.Core.Configuration;
 using Demolite.Discord.Core.Extensions;
-using Demolite.Discord.Core.Helpers.Cache;
-using Demolite.Discord.Core.Interfaces;
-using Demolite.Discord.Core.Resources;
+using Demolite.Discord.Logging.Cache;
+using Demolite.Discord.Logging.Extensions;
+using Demolite.Discord.Logging.Interfaces;
+using Demolite.Discord.Logging.Resources;
 using NetCord;
 using NetCord.Gateway;
 using NetCord.JsonModels;
 using NetCord.Rest;
 using Serilog;
 
-namespace Demolite.Discord.Core.Services;
+namespace Demolite.Discord.Logging.Services;
 
 public partial class LoggingService(
 	RestClient restClient,

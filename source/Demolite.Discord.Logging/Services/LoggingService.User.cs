@@ -1,10 +1,11 @@
 using Demolite.Discord.Core.Extensions;
-using Demolite.Discord.Core.Resources;
+using Demolite.Discord.Logging.Extensions;
+using Demolite.Discord.Logging.Resources;
 using NetCord;
 using NetCord.Rest;
 using Serilog;
 
-namespace Demolite.Discord.Core.Services;
+namespace Demolite.Discord.Logging.Services;
 
 public partial class LoggingService
 {

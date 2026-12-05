@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
 using NetCord.Gateway;
 
-namespace Demolite.Discord.Core.Helpers.Cache;
+namespace Demolite.Discord.Logging.Cache;
 
 public sealed class ChannelMessageCache(int capacityPerChannel = 300)
 {

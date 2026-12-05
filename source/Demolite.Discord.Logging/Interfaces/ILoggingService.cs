@@ -2,7 +2,7 @@ using NetCord;
 using NetCord.Gateway;
 using NetCord.Rest;
 
-namespace Demolite.Discord.Core.Interfaces;
+namespace Demolite.Discord.Logging.Interfaces;
 
 public interface ILoggingService
 {

@@ -1,13 +1,14 @@
 using System.Text;
 using System.Text.Json.Nodes;
 using Demolite.Discord.Core.Extensions;
-using Demolite.Discord.Core.Resources;
+using Demolite.Discord.Logging.Extensions;
+using Demolite.Discord.Logging.Resources;
 using NetCord;
 using NetCord.Gateway;
 using NetCord.JsonModels;
 using NetCord.Rest;
 
-namespace Demolite.Discord.Core.Services;
+namespace Demolite.Discord.Logging.Services;
 
 public partial class LoggingService
 {

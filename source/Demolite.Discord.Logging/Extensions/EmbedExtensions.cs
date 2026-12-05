@@ -1,7 +1,7 @@
 using NetCord.JsonModels;
 using NetCord.Rest;
 
-namespace Demolite.Discord.Core.Extensions;
+namespace Demolite.Discord.Logging.Extensions;
 
 public static class EmbedExtensions
 {

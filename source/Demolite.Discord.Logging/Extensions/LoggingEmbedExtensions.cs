@@ -1,10 +1,11 @@
 using System.Text;
-using Demolite.Discord.Core.Resources;
+using Demolite.Discord.Core.Extensions;
+using Demolite.Discord.Logging.Resources;
 using NetCord;
 using NetCord.Gateway;
 using NetCord.JsonModels;
 
-namespace Demolite.Discord.Core.Extensions;
+namespace Demolite.Discord.Logging.Extensions;
 
 public static class LoggingEmbedExtensions
 {

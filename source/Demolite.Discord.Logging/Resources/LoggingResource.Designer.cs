@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Demolite.Discord.Core.Resources {
+namespace Demolite.Discord.Logging.Resources {
     using System;
     
     
@@ -38,7 +38,7 @@ namespace Demolite.Discord.Core.Resources {
         public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Demolite.Discord.Core.Resources.LoggingResource", typeof(LoggingResource).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Demolite.Discord.Logging.Resources.LoggingResource", typeof(LoggingResource).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;

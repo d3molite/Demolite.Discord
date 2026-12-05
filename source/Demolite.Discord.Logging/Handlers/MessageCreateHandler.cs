@@ -1,8 +1,8 @@
-using Demolite.Discord.Core.Helpers.Cache;
+using Demolite.Discord.Logging.Cache;
 using NetCord.Gateway;
 using NetCord.Hosting.Gateway;
 
-namespace Demolite.Discord.Core.Bot.Handlers;
+namespace Demolite.Discord.Logging.Handlers;
 
 public class MessageCreateHandler(ChannelMessageCache cache, GatewayClient client) : IMessageCreateGatewayHandler
 {

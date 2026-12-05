@@ -1,8 +1,8 @@
-using Demolite.Discord.Core.Interfaces;
+using Demolite.Discord.Logging.Interfaces;
 using NetCord.Gateway;
 using NetCord.Hosting.Gateway;
 
-namespace Demolite.Discord.Core.Bot.Handlers;
+namespace Demolite.Discord.Logging.Handlers;
 
 public class UserLeaveHandler(ILoggingService loggingService) : IGuildUserRemoveGatewayHandler
 {

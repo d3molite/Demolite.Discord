@@ -1,6 +1,6 @@
 using NetCord.Gateway;
 
-namespace Demolite.Discord.Core.Helpers.Cache;
+namespace Demolite.Discord.Logging.Cache;
 
 internal sealed class MessageCache(int capacity)
 {
