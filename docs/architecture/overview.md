@@ -53,4 +53,4 @@ Within a feature project:
 The bot token is never stored in `appsettings.json` or anywhere in the repository.
 
 1. Local runs: .NET user secrets, key `Discord:Token`. Loaded in the Development environment.
-2. Docker: environment variable `Discord__Token`, set in the compose file from a `.env` file that exists only on the server.
+2. Docker: environment variable `Discord__Token`, loaded by the compose file from a `.env` file that exists only on the server. Each deploy folder has a `.env.example` as a template.

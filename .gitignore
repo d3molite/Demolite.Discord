@@ -11,4 +11,5 @@ riderModule.iml
 
 # SECURITY
 **/appsettings.json
+**/.env
 *.db

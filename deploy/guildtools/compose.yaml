@@ -6,5 +6,8 @@
     build:
       context: ../../source
       dockerfile: ./Demolite.Discord.Bot.GuildTools/Dockerfile
+    env_file:
+      - path: .env
+        required: false
     volumes:
       - "./config/appsettings.json:/app/appsettings.json"
