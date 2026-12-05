@@ -19,5 +19,7 @@ public static class ImagesServiceExtensions
 		collection.AddTransient<IImageLoader, ImageLoader>();
 		collection.AddSingleton<IImageEncoder, ImageEncoder>();
 		collection.AddSingleton<IMirrorEffect, MirrorEffect>();
+		collection.AddSingleton<IReverseEffect, ReverseEffect>();
+		collection.AddSingleton<ISpeedEffect, SpeedEffect>();
 	}
 }

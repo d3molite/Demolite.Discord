@@ -46,6 +46,7 @@ The commands are available in every configured guild.
 1. The factor is between 0.1 and 10. A factor above 1 makes the animation faster, below 1 slower.
 2. Each frame's display time is divided by the factor.
 3. If a frame's display time would drop below 20 ms, frames are left out instead, so the animation still gets faster by the factor.
+4. Frames shown shorter than 20 ms count as 100 ms, as browsers play them.
 
 ### Needs more JPEG
 1. The image is scaled down to a quarter of its height and back up, which makes it blurry.
