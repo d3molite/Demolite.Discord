@@ -21,5 +21,6 @@ public static class ImagesServiceExtensions
 		collection.AddSingleton<IMirrorEffect, MirrorEffect>();
 		collection.AddSingleton<IReverseEffect, ReverseEffect>();
 		collection.AddSingleton<ISpeedEffect, SpeedEffect>();
+		collection.AddSingleton<IJpegEffect, JpegEffect>();
 	}
 }
