@@ -148,7 +148,7 @@ public class AntiSpamHelperTests
 	private List<ulong> DeletedMessageIds()
 		=> _punisher.ReceivedCalls()
 			.Where(call => call.GetMethodInfo().Name == nameof(ISpamPunisher.DeleteMessagesAsync))
-			.SelectMany(call => (IEnumerable<Message>)call.GetArguments()[0]!)
+			.SelectMany(call => (IEnumerable<Message>)call.GetArguments()[2]!)
 			.Select(message => message.Id)
 			.ToList();
 }

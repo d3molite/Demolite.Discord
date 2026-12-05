@@ -86,7 +86,7 @@ public class AntiSpamHelper(GuildConfig[] guildConfigs, ISpamPunisher punisher, 
 
 			while (batch.Length > 0)
 			{
-				await punisher.DeleteMessagesAsync(batch);
+				await punisher.DeleteMessagesAsync(key.GuildId, user, batch);
 				batch = TakeUnhandledMessages(key, punishment.Messages);
 			}
 

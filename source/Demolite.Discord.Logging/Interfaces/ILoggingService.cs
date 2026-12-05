@@ -25,4 +25,14 @@ public interface ILoggingService
 	public Task LogUserLeft(ulong guildId, User user);
 
 	public Task LogUserTimedOut(ulong guildId, User user);
+
+	/// <summary>
+	/// Logs in the critical log channel that the user could not be timed out, with the reason.
+	/// </summary>
+	public Task LogTimeoutFailed(ulong guildId, User user, string reason);
+
+	/// <summary>
+	/// Logs in the critical log channel that spam messages of the user in the channel could not be deleted, with the reason.
+	/// </summary>
+	public Task LogSpamDeletionFailed(ulong guildId, User user, ulong channelId, string reason);
 }

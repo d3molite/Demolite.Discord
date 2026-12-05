@@ -102,6 +102,41 @@ public partial class LoggingService
 		};
 	}
 
+	/// <summary>
+	/// Logs in the critical log channel that the user could not be timed out, with the reason.
+	/// </summary>
+	public Task LogTimeoutFailed(ulong guildId, User user, string reason)
+	{
+		var culture = GetLoggingCulture(guildId);
+
+		return LogCritical(guildId, [FailureEmbed(
+			Resources.GetResource(_ => LoggingResource.Header_TimeoutFailed, culture),
+			Resources.GetResource(_ => LoggingResource.Body_TimeoutFailed, culture).Format(user.EmbedUser(), reason))]);
+	}
+
+	/// <summary>
+	/// Logs in the critical log channel that spam messages of the user in the channel could not be deleted, with the reason.
+	/// </summary>
+	public Task LogSpamDeletionFailed(ulong guildId, User user, ulong channelId, string reason)
+	{
+		var culture = GetLoggingCulture(guildId);
+
+		return LogCritical(guildId, [FailureEmbed(
+			Resources.GetResource(_ => LoggingResource.Header_SpamDeletionFailed, culture),
+			Resources.GetResource(_ => LoggingResource.Body_SpamDeletionFailed, culture)
+				.Format(user.EmbedUser(), channelId, reason))]);
+	}
+
+	/// <summary>
+	/// Creates a red embed with a single field for a failure entry.
+	/// </summary>
+	private static EmbedProperties FailureEmbed(string header, string body)
+		=> new()
+		{
+			Fields = [new EmbedFieldProperties { Name = header, Value = body, Inline = false }],
+			Color = new Color(0xFF0000)
+		};
+
 	public Task LogUserJoined(ulong guildId, User user)
 	{
 		var culture = GetLoggingCulture(guildId);

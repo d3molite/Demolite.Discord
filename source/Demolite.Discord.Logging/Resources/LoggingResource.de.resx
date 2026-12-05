@@ -99,10 +99,10 @@
         <value>Es fehlen informationen über die gelöschte Nachricht</value>
     </data>
     <data name="Header_UserUnbanned" xml:space="preserve">
-        <value>{0} wurde entbannt.</value>
+        <value>Nutzer entbannt</value>
     </data>
     <data name="Body_UserUnbanned" xml:space="preserve">
-        <value>{0} wurde entbannd.</value>
+        <value>{0} wurde entbannt.</value>
     </data>
     <data name="Header_Attachments" xml:space="preserve">
         <value>Anhänge:</value>
@@ -118,5 +118,17 @@
     </data>
     <data name="Body_NoText" xml:space="preserve">
         <value>kein Text</value>
+    </data>
+    <data name="Header_TimeoutFailed" xml:space="preserve">
+        <value>Timeout fehlgeschlagen</value>
+    </data>
+    <data name="Body_TimeoutFailed" xml:space="preserve">
+        <value>{0} konnte nicht in den Timeout versetzt werden. Grund: {1}</value>
+    </data>
+    <data name="Header_SpamDeletionFailed" xml:space="preserve">
+        <value>Spam-Löschung fehlgeschlagen</value>
+    </data>
+    <data name="Body_SpamDeletionFailed" xml:space="preserve">
+        <value>Spam-Nachrichten von {0} in &lt;#{1}&gt; konnten nicht gelöscht werden. Grund: {2}</value>
     </data>
 </root>

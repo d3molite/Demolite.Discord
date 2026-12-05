@@ -339,7 +339,7 @@ namespace Demolite.Discord.Logging.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to User {0} has been unbanned..
+        ///   Looks up a localized string similar to User unbanned.
         /// </summary>
         public static string Header_UserUnbanned {
             get {
@@ -353,6 +353,42 @@ namespace Demolite.Discord.Logging.Resources {
         public static string Body_NoText {
             get {
                 return ResourceManager.GetString("Body_NoText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Timeout failed.
+        /// </summary>
+        public static string Header_TimeoutFailed {
+            get {
+                return ResourceManager.GetString("Header_TimeoutFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to User {0} could not be timed out. Reason: {1}.
+        /// </summary>
+        public static string Body_TimeoutFailed {
+            get {
+                return ResourceManager.GetString("Body_TimeoutFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spam deletion failed.
+        /// </summary>
+        public static string Header_SpamDeletionFailed {
+            get {
+                return ResourceManager.GetString("Header_SpamDeletionFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spam messages by user {0} in &lt;#{1}&gt; could not be deleted. Reason: {2}.
+        /// </summary>
+        public static string Body_SpamDeletionFailed {
+            get {
+                return ResourceManager.GetString("Body_SpamDeletionFailed", resourceCulture);
             }
         }
         

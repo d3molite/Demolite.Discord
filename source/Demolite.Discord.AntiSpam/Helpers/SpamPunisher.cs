@@ -2,63 +2,42 @@ using Demolite.Discord.AntiSpam.Interfaces;
 using Demolite.Discord.Logging.Interfaces;
 using NetCord;
 using NetCord.Gateway;
-using NetCord.Rest;
-using Serilog;
 
 namespace Demolite.Discord.AntiSpam.Helpers;
 
-public class SpamPunisher(RestClient restClient, ILoggingService loggingService) : ISpamPunisher
+public class SpamPunisher(IModerationRepository repository, ILoggingService loggingService, TimeProvider timeProvider)
+	: ISpamPunisher
 {
-	private const int MaxBulkDeleteSize = 100;
+	private const string AuditLogReason = "Spam detected";
 
 	private static readonly TimeSpan TimeoutDuration = TimeSpan.FromDays(3);
 
 	/// <summary>
-	/// Deletes the messages, one bulk request per channel and chunk.
+	/// Deletes the spam messages of the user, one request group per channel, and logs failures.
 	/// </summary>
-	public async Task DeleteMessagesAsync(IEnumerable<Message> messages)
+	public async Task DeleteMessagesAsync(ulong guildId, User user, IEnumerable<Message> messages)
 	{
-		foreach (var channelMessages in messages.GroupBy(x => x.ChannelId))
+		foreach (var channelMessages in messages.GroupBy(message => message.ChannelId))
 		{
-			var messageIds = channelMessages.Select(x => x.Id).Distinct();
-			await DeleteMessagesAsync(channelMessages.Key, messageIds);
+			var messageIds = channelMessages.Select(message => message.Id).Distinct().ToList();
+			var result = await repository.DeleteMessagesAsync(channelMessages.Key, messageIds);
+
+			if (!result.IsSuccess)
+				await loggingService.LogSpamDeletionFailed(guildId, user, channelMessages.Key, result.Error!.Message);
 		}
 	}
 
 	/// <summary>
-	/// Times out the user and logs it.
+	/// Times out the user and logs the timeout or its failure.
 	/// </summary>
 	public async Task TimeOutAsync(ulong guildId, User user)
 	{
-		try
-		{
-			var timeoutEnd = DateTimeOffset.UtcNow.Add(TimeoutDuration);
-			var properties = new RestRequestProperties { AuditLogReason = "Spam detected" };
+		var timeoutEnd = timeProvider.GetUtcNow().Add(TimeoutDuration);
+		var result = await repository.TimeOutAsync(guildId, user.Id, timeoutEnd, AuditLogReason);
 
-			await restClient.ModifyGuildUserAsync(guildId, user.Id, x => x.TimeOutUntil = timeoutEnd, properties);
+		if (result.IsSuccess)
 			await loggingService.LogUserTimedOut(guildId, user);
-		}
-		catch (Exception ex)
-		{
-			Log.Error(ex, "Could not time out user {User}", user);
-		}
-	}
-
-	private async Task DeleteMessagesAsync(ulong channelId, IEnumerable<ulong> messageIds)
-	{
-		foreach (var chunk in messageIds.Chunk(MaxBulkDeleteSize))
-		{
-			try
-			{
-				if (chunk.Length == 1)
-					await restClient.DeleteMessageAsync(channelId, chunk[0]);
-				else
-					await restClient.DeleteMessagesAsync(channelId, chunk);
-			}
-			catch (Exception ex)
-			{
-				Log.Error(ex, "Could not delete spam messages in channel {ChannelId}", channelId);
-			}
-		}
+		else
+			await loggingService.LogTimeoutFailed(guildId, user, result.Error!.Message);
 	}
 }

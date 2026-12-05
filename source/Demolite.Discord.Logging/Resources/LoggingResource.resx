@@ -109,7 +109,7 @@
         <value>There were errors with retrieving the message</value>
     </data>
     <data name="Header_UserUnbanned" xml:space="preserve">
-        <value>User {0} has been unbanned.</value>
+        <value>User unbanned</value>
     </data>
     <data name="Body_UserUnbanned" xml:space="preserve">
         <value>User {0} has been unbanned.</value>
@@ -125,5 +125,17 @@
     </data>
     <data name="Body_NoText" xml:space="preserve">
         <value>no text</value>
+    </data>
+    <data name="Header_TimeoutFailed" xml:space="preserve">
+        <value>Timeout failed</value>
+    </data>
+    <data name="Body_TimeoutFailed" xml:space="preserve">
+        <value>User {0} could not be timed out. Reason: {1}</value>
+    </data>
+    <data name="Header_SpamDeletionFailed" xml:space="preserve">
+        <value>Spam deletion failed</value>
+    </data>
+    <data name="Body_SpamDeletionFailed" xml:space="preserve">
+        <value>Spam messages by user {0} in &lt;#{1}&gt; could not be deleted. Reason: {2}</value>
     </data>
 </root>

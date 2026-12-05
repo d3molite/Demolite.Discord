@@ -1,6 +1,7 @@
 using Demolite.Discord.AntiSpam.Handlers;
 using Demolite.Discord.AntiSpam.Helpers;
 using Demolite.Discord.AntiSpam.Interfaces;
+using Demolite.Discord.AntiSpam.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using NetCord.Hosting.Gateway;
@@ -15,6 +16,7 @@ public static class AntiSpamServiceExtensions
 	public static void AddAntiSpam(this IServiceCollection collection)
 	{
 		collection.TryAddSingleton(TimeProvider.System);
+		collection.AddSingleton<IModerationRepository, ModerationRepository>();
 		collection.AddSingleton<ISpamPunisher, SpamPunisher>();
 		collection.AddSingleton<AntiSpamHelper>();
 		collection.AddGatewayHandler<AntiSpamHandler>();

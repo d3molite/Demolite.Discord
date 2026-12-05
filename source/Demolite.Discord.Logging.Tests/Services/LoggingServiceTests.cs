@@ -3,6 +3,7 @@ using Demolite.Discord.Logging.Cache;
 using Demolite.Discord.Logging.Interfaces;
 using Demolite.Discord.Logging.Services;
 using Demolite.Discord.TestBase;
+using NetCord;
 using NetCord.Rest;
 using NSubstitute;
 
@@ -139,15 +140,43 @@ public class LoggingServiceTests
 		Assert.AreEqual("first text", LoggedFieldValues()[1]);
 	}
 
+	[TestMethod]
+	public async Task LogTimeoutFailed_AnyFailure_LogsUserAndReasonInRed()
+	{
+		var user = Message().ByAuthor(500, "Alice").Build().Author;
+
+		await _service.LogTimeoutFailed(GuardedGuildId, user, "Missing Permissions");
+
+		CollectionAssert.AreEqual(
+			new[] { "User Alice (<@500>) could not be timed out. Reason: Missing Permissions" },
+			LoggedFieldValues());
+		Assert.AreEqual(new Color(0xFF0000), LoggedEmbed().Color);
+	}
+
+	[TestMethod]
+	public async Task LogSpamDeletionFailed_AnyFailure_LogsUserChannelAndReasonInRed()
+	{
+		var user = Message().ByAuthor(500, "Alice").Build().Author;
+
+		await _service.LogSpamDeletionFailed(GuardedGuildId, user, MessageChannelId, "Unknown Channel");
+
+		CollectionAssert.AreEqual(
+			new[] { $"Spam messages by user Alice (<@500>) in <#{MessageChannelId}> could not be deleted. Reason: Unknown Channel" },
+			LoggedFieldValues());
+		Assert.AreEqual(new Color(0xFF0000), LoggedEmbed().Color);
+	}
+
 	private static TestMessageBuilder Message()
 		=> new TestMessageBuilder().InGuild(GuardedGuildId).InChannel(MessageChannelId).WithId(MessageId);
 
 	/// <summary>
+	/// Returns the last embed handed to the message builder.
+	/// </summary>
+	private EmbedProperties LoggedEmbed()
+		=> (EmbedProperties)_messageBuilder.ReceivedCalls().Last().GetArguments()[0]!;
+
+	/// <summary>
 	/// Returns the field values of the last embed handed to the message builder.
 	/// </summary>
-	private List<string?> LoggedFieldValues()
-	{
-		var embed = (EmbedProperties)_messageBuilder.ReceivedCalls().Last().GetArguments()[0]!;
-		return embed.Fields!.Select(field => field.Value).ToList();
-	}
+	private List<string?> LoggedFieldValues() => LoggedEmbed().Fields!.Select(field => field.Value).ToList();
 }
