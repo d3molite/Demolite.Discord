@@ -25,7 +25,7 @@ public sealed class ImageFinder(IChannelMessageRepository repository) : IImageFi
 		var image = messages.Value!.SelectMany(ImagesOf).FirstOrDefault();
 
 		return image is null
-			? Result<ImageSource>.Failure(new Error(IImageFinder.NotFoundCode, "No image found."))
+			? Result<ImageSource>.Failure(new Error(ImageErrors.NotFound, "No image found."))
 			: Result<ImageSource>.Success(image);
 	}
 

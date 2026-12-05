@@ -108,7 +108,7 @@ public class ImageFinderTests
 
 		var result = await _finder.FindAsync(ChannelId);
 
-		Assert.AreEqual(IImageFinder.NotFoundCode, result.Error!.Code);
+		Assert.AreEqual(ImageErrors.NotFound, result.Error!.Code);
 	}
 
 	[TestMethod]
@@ -118,7 +118,7 @@ public class ImageFinderTests
 
 		var result = await _finder.FindAsync(ChannelId);
 
-		Assert.AreEqual(IImageFinder.NotFoundCode, result.Error!.Code);
+		Assert.AreEqual(ImageErrors.NotFound, result.Error!.Code);
 	}
 
 	[TestMethod]

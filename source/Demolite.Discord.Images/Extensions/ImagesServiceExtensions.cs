@@ -14,5 +14,7 @@ public static class ImagesServiceExtensions
 	{
 		collection.AddSingleton<IChannelMessageRepository, ChannelMessageRepository>();
 		collection.AddSingleton<IImageFinder, ImageFinder>();
+		collection.AddHttpClient<IImageDownloadRepository, ImageDownloadRepository>();
+		collection.AddTransient<IImageLoader, ImageLoader>();
 	}
 }

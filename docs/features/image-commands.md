@@ -29,7 +29,8 @@ The commands are available in every configured guild.
 
 1. Images larger than 25 MB are not downloaded.
 2. Animations with more than 300 frames are rejected.
-3. Images wider than 1920 pixels are scaled down to 1920 pixels wide, keeping the aspect ratio.
+3. Images with a side longer than 10,000 pixels are not read.
+4. Images wider than 1920 pixels are scaled down to 1920 pixels wide, keeping the aspect ratio.
 
 ## Effects
 
