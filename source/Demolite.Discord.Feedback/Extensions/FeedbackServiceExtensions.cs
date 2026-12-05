@@ -1,3 +1,4 @@
+using Demolite.Discord.Core.Extensions;
 using Demolite.Discord.Feedback.Handlers;
 using Demolite.Discord.Feedback.Interfaces;
 using Demolite.Discord.Feedback.Repositories;
@@ -18,7 +19,7 @@ public static class FeedbackServiceExtensions
         collection.AddLogService();
         collection.AddSingleton<IFeedbackRepository, FeedbackRepository>();
         collection.AddSingleton<IFeedbackService, FeedbackService>();
-        collection.AddGatewayHandler<FeedbackRegistrationHandler>();
+        collection.AddGuildCommands<FeedbackCommandProvider>();
         collection.AddGatewayHandler<FeedbackInteractionHandler>();
     }
 }

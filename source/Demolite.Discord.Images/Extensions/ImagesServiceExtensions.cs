@@ -1,3 +1,5 @@
+using Demolite.Discord.Core.Extensions;
+using Demolite.Discord.Images.Commands;
 using Demolite.Discord.Images.Effects;
 using Demolite.Discord.Images.Handlers;
 using Demolite.Discord.Images.Interfaces;
@@ -31,7 +33,7 @@ public static class ImagesServiceExtensions
 		collection.AddSingleton<IMemeEffect, MemeEffect>();
 		collection.AddSingleton<ImageEffects>();
 		collection.AddSingleton<IImageCommandService, ImageCommandService>();
-		collection.AddGatewayHandler<ImageCommandRegistrationHandler>();
+		collection.AddGuildCommands<ImageCommandProvider>();
 		collection.AddGatewayHandler<ImageCommandInteractionHandler>();
 	}
 }
