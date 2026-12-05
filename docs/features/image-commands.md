@@ -91,8 +91,9 @@ The commands are available in every configured guild.
 7. Grid 3 shows A, B, C in the first row and D, E in the second row. The other 4 places get 4 different panels picked at random from F to P.
 8. Grid 4 shows A to E first, then F to P in random order.
 9. Captions are black text on a white bar below each panel. The font is Bebas Neue, which shows all letters as capitals. A caption that is too wide for its panel is drawn smaller until it fits.
-10. The whole grid is at most 1920 pixels wide.
-11. Animations are processed frame by frame. All panels play together.
+10. Each panel image has a white border of 10 pixels, so neighboring images are 20 pixels apart.
+11. The whole grid, including the borders, is at most 2000 pixels wide.
+12. Animations are processed frame by frame. All panels play together.
 
 ## Output
 
@@ -109,6 +110,7 @@ The user gets a private notice when:
 4. the gif speed factor is outside 0.1 to 10, the mandala slice is outside 1 to 8, or the memeify grid is outside 2 to 4
 5. the image cannot be downloaded or read
 6. the result is too large to post
+7. the result cannot be posted for another reason
 
 ## Language
 

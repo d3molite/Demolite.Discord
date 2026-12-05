@@ -4,7 +4,7 @@ using Demolite.Discord.Images.Models;
 
 namespace Demolite.Discord.Images.Repositories;
 
-public sealed class ImageDownloadRepository(HttpClient httpClient) : IImageDownloadRepository
+public sealed class ImageDownloadRepository(IHttpClientFactory httpClientFactory) : IImageDownloadRepository
 {
 	private const int BufferSize = 81920;
 
@@ -15,6 +15,7 @@ public sealed class ImageDownloadRepository(HttpClient httpClient) : IImageDownl
 	{
 		try
 		{
+			using var httpClient = httpClientFactory.CreateClient();
 			using var response = await httpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
 
 			if (!response.IsSuccessStatusCode)

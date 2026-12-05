@@ -9,6 +9,8 @@ namespace Demolite.Discord.Images.Tests.Effects;
 [TestClass]
 public class MemeEffectTests
 {
+	private const uint Border = 10;
+
 	private static readonly MagickColor[] Colors = [MagickColors.Red, MagickColors.Lime, MagickColors.Blue, MagickColors.Yellow];
 
 	private IMemeLayout _layout = null!;
@@ -42,56 +44,76 @@ public class MemeEffectTests
 	[DataRow(2)]
 	[DataRow(3)]
 	[DataRow(4)]
-	public void Apply_AnyGrid_ArrangesPanelsInSquareGrid(int grid)
+	public void Apply_AnyGrid_ArrangesPanelsWithBordersInSquareGrid(int grid)
 	{
 		using var image = Still(ColorColumns());
 
 		_effect.Apply(image, "donald", grid);
 
-		Assert.AreEqual((uint)(8 * grid), image.Frames[0].Width);
+		Assert.AreEqual((uint)((8 + 2 * Border) * grid), image.Frames[0].Width);
 		Assert.AreEqual(0u, image.Frames[0].Height % (uint)grid);
 	}
 
 	[TestMethod]
-	[DataRow(2)]
-	[DataRow(3)]
-	[DataRow(4)]
-	public void Apply_WideImage_GridIsAtMost1920PixelsWide(int grid)
-	{
-		using var image = Still(new MagickImage(MagickColors.Gray, 1920, 200));
-
-		_effect.Apply(image, "donald", grid);
-
-		Assert.IsTrue(image.Frames[0].Width <= 1920);
-		Assert.IsTrue(image.Frames[0].Width >= 1920 - 2 * grid);
-	}
-
-	[TestMethod]
-	public void Apply_AnyText_DrawsDarkCaptionOnWhiteBarBelowEachPanel()
+	public void Apply_AnyGrid_SurroundsEachImageWithWhiteBorder()
 	{
 		using var image = Still(new MagickImage(MagickColors.Gray, 400, 200));
 
 		_effect.Apply(image, "donald", 2);
 
 		var frame = image.Frames[0];
-		var panelHeight = frame.Height / 2;
-		Assert.IsTrue(HasDarkPixel(frame, 0, 200, 400, panelHeight - 200));
-		Assert.IsTrue(HasDarkPixel(frame, 400, panelHeight + 200, 400, panelHeight - 200));
+		var cellWidth = frame.Width / 2;
+		Assert.IsTrue(IsWhite(frame, 0, 0, Border, 200 + 2 * Border));
+		Assert.IsTrue(IsWhite(frame, 0, 0, cellWidth * 2, Border));
+		Assert.IsTrue(IsWhite(frame, cellWidth - Border, 0, 2 * Border, 200 + 2 * Border));
+		Assert.IsTrue(IsWhite(frame, 0, 200 + Border, cellWidth, Border));
+		Assert.IsFalse(IsWhite(frame, Border, Border, 400, 200));
 	}
 
 	[TestMethod]
-	public void Apply_LongText_CaptionFitsIntoItsPanel()
+	[DataRow(2)]
+	[DataRow(3)]
+	[DataRow(4)]
+	public void Apply_WideImage_GridIsAtMost2000PixelsWide(int grid)
+	{
+		using var image = Still(new MagickImage(MagickColors.Gray, 2000, 200));
+
+		_effect.Apply(image, "donald", grid);
+
+		Assert.IsTrue(image.Frames[0].Width <= 2000);
+		Assert.IsTrue(image.Frames[0].Width >= 2000 - 2 * grid);
+	}
+
+	[TestMethod]
+	public void Apply_AnyText_DrawsDarkCaptionOnWhiteBarBelowEachImage()
+	{
+		using var image = Still(new MagickImage(MagickColors.Gray, 400, 200));
+
+		_effect.Apply(image, "donald", 2);
+
+		var frame = image.Frames[0];
+		var cellWidth = frame.Width / 2;
+		var cellHeight = frame.Height / 2;
+		const uint barTop = 200 + 2 * Border;
+		Assert.IsTrue(HasDarkPixel(frame, Border, barTop, 400, cellHeight - barTop));
+		Assert.IsTrue(HasDarkPixel(frame, cellWidth + Border, cellHeight + barTop, 400, cellHeight - barTop));
+	}
+
+	[TestMethod]
+	public void Apply_LongText_CaptionFitsBelowItsImage()
 	{
 		using var image = Still(new MagickImage(MagickColors.Gray, 1920, 1080));
 
 		_effect.Apply(image, "WWWWWWWWWWWWWWWWWWWW", 4);
 
 		var frame = image.Frames[0];
-		var panelWidth = frame.Width / 4;
-		var panelHeight = frame.Height / 4;
-		const uint barTop = 270;
-		Assert.IsFalse(HasDarkPixel(frame, 0, barTop, 2, panelHeight - barTop));
-		Assert.IsFalse(HasDarkPixel(frame, panelWidth - 2, barTop, 2, panelHeight - barTop));
+		var cellWidth = frame.Width / 4;
+		var cellHeight = frame.Height / 4;
+		var imageWidth = cellWidth - 2 * Border;
+		var imageHeight = imageWidth * 1080 / 1920;
+		var barTop = imageHeight + 2 * Border;
+		Assert.IsFalse(HasDarkPixel(frame, Border, barTop, 2, cellHeight - barTop));
+		Assert.IsFalse(HasDarkPixel(frame, Border + imageWidth - 2, barTop, 2, cellHeight - barTop));
 	}
 
 	[TestMethod]
@@ -137,11 +159,15 @@ public class MemeEffectTests
 	private static string[] PanelSignatures(IMagickImage<byte> frame, int grid)
 	{
 		using var pixels = frame.GetPixels();
-		var panelHeight = (int)frame.Height / grid;
+		var cellWidth = (int)frame.Width / grid;
+		var cellHeight = (int)frame.Height / grid;
+		var border = (int)Border;
 
 		return Enumerable.Range(0, grid * grid)
 			.Select(index => string.Concat(new[] { 1, 3, 5, 7 }.Select(column =>
-				LetterOf(pixels.GetPixel(index % grid * 8 + column, index / grid * panelHeight + 1).ToColor()!))))
+				LetterOf(pixels.GetPixel(
+					index % grid * cellWidth + border + column,
+					index / grid * cellHeight + border + 1).ToColor()!))))
 			.ToArray();
 	}
 
@@ -151,6 +177,18 @@ public class MemeEffectTests
 			: color.ToString() == MagickColors.Blue.ToString() ? 'B'
 			: color.ToString() == MagickColors.Yellow.ToString() ? 'Y'
 			: '?';
+
+	private static bool IsWhite(IMagickImage<byte> frame, uint x, uint y, uint width, uint height)
+	{
+		using var pixels = frame.GetPixels();
+
+		for (var px = x; px < x + width; px++)
+		for (var py = y; py < y + height; py++)
+			if (pixels.GetPixel((int)px, (int)py).ToColor()!.ToString() != MagickColors.White.ToString())
+				return false;
+
+		return true;
+	}
 
 	private static bool HasDarkPixel(IMagickImage<byte> frame, uint x, uint y, uint width, uint height)
 	{

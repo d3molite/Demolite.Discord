@@ -1,6 +1,7 @@
 using System.Net;
 using Demolite.Discord.Images.Models;
 using Demolite.Discord.Images.Repositories;
+using NSubstitute;
 
 namespace Demolite.Discord.Images.Tests.Repositories;
 
@@ -42,7 +43,7 @@ public class ImageDownloadRepositoryTests
 	[TestMethod]
 	public async Task DownloadAsync_ServerError_ReturnsDownloadFailed()
 	{
-		var repository = new ImageDownloadRepository(new HttpClient(new StubHandler(HttpStatusCode.NotFound, [], true)));
+		var repository = new ImageDownloadRepository(FactoryFor(new StubHandler(HttpStatusCode.NotFound, [], true)));
 
 		var result = await repository.DownloadAsync(Url, 100);
 
@@ -50,7 +51,14 @@ public class ImageDownloadRepositoryTests
 	}
 
 	private static ImageDownloadRepository RepositoryServing(byte[] data, bool reportLength)
-		=> new(new HttpClient(new StubHandler(HttpStatusCode.OK, data, reportLength)));
+		=> new(FactoryFor(new StubHandler(HttpStatusCode.OK, data, reportLength)));
+
+	private static IHttpClientFactory FactoryFor(HttpMessageHandler handler)
+	{
+		var factory = Substitute.For<IHttpClientFactory>();
+		factory.CreateClient(Arg.Any<string>()).Returns(_ => new HttpClient(handler, disposeHandler: false));
+		return factory;
+	}
 
 	/// <summary>
 	/// Answers every request with the status and data, with or without a reported content length.

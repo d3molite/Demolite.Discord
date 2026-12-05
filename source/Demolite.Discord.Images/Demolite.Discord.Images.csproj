@@ -12,6 +12,21 @@
     </ItemGroup>
 
     <ItemGroup>
+      <EmbeddedResource Update="Resources\ImageResources.resx">
+        <Generator>PublicResXFileCodeGenerator</Generator>
+        <LastGenOutput>ImageResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Resources\ImageResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>ImageResources.resx</DependentUpon>
+      </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
       <ProjectReference Include="..\Demolite.Discord.Core\Demolite.Discord.Core.csproj" />
     </ItemGroup>
 

@@ -1,9 +1,11 @@
 using Demolite.Discord.Images.Effects;
+using Demolite.Discord.Images.Handlers;
 using Demolite.Discord.Images.Interfaces;
 using Demolite.Discord.Images.Models;
 using Demolite.Discord.Images.Repositories;
 using Demolite.Discord.Images.Services;
 using Microsoft.Extensions.DependencyInjection;
+using NetCord.Hosting.Gateway;
 
 namespace Demolite.Discord.Images.Extensions;
 
@@ -16,8 +18,9 @@ public static class ImagesServiceExtensions
 	{
 		collection.AddSingleton<IChannelMessageRepository, ChannelMessageRepository>();
 		collection.AddSingleton<IImageFinder, ImageFinder>();
-		collection.AddHttpClient<IImageDownloadRepository, ImageDownloadRepository>();
-		collection.AddTransient<IImageLoader, ImageLoader>();
+		collection.AddHttpClient();
+		collection.AddSingleton<IImageDownloadRepository, ImageDownloadRepository>();
+		collection.AddSingleton<IImageLoader, ImageLoader>();
 		collection.AddSingleton<IImageEncoder, ImageEncoder>();
 		collection.AddSingleton<IMirrorEffect, MirrorEffect>();
 		collection.AddSingleton<IReverseEffect, ReverseEffect>();
@@ -27,6 +30,8 @@ public static class ImagesServiceExtensions
 		collection.AddSingleton<IMemeLayout>(_ => new MemeLayout(Random.Shared));
 		collection.AddSingleton<IMemeEffect, MemeEffect>();
 		collection.AddSingleton<ImageEffects>();
-		collection.AddTransient<IImageCommandService, ImageCommandService>();
+		collection.AddSingleton<IImageCommandService, ImageCommandService>();
+		collection.AddGatewayHandler<ImageCommandRegistrationHandler>();
+		collection.AddGatewayHandler<ImageCommandInteractionHandler>();
 	}
 }

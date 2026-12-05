@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Body_Command_Waaw" xml:space="preserve">
+        <value>Spiegelt die linke Hälfte des neuesten Bildes nach rechts</value>
+    </data>
+    <data name="Body_Command_Woow" xml:space="preserve">
+        <value>Spiegelt die rechte Hälfte des neuesten Bildes nach links</value>
+    </data>
+    <data name="Body_Command_Haah" xml:space="preserve">
+        <value>Spiegelt die obere Hälfte des neuesten Bildes nach unten</value>
+    </data>
+    <data name="Body_Command_Hooh" xml:space="preserve">
+        <value>Spiegelt die untere Hälfte des neuesten Bildes nach oben</value>
+    </data>
+    <data name="Body_Command_Reverse" xml:space="preserve">
+        <value>Spielt die neueste Animation rückwärts ab</value>
+    </data>
+    <data name="Body_Command_GifSpeed" xml:space="preserve">
+        <value>Ändert die Geschwindigkeit der neuesten Animation</value>
+    </data>
+    <data name="Body_Command_NeedsMoreJpeg" xml:space="preserve">
+        <value>Lässt das neueste Bild schlecht komprimiert aussehen</value>
+    </data>
+    <data name="Body_Command_Mandala" xml:space="preserve">
+        <value>Baut ein Mandala aus einem Achtel des neuesten Bildes</value>
+    </data>
+    <data name="Body_Command_Memeify" xml:space="preserve">
+        <value>Baut ein Namens-Meme aus dem neuesten Bild</value>
+    </data>
+    <data name="Body_Option_Factor" xml:space="preserve">
+        <value>Faktor von 0,1 bis 10, über 1 ist schneller</value>
+    </data>
+    <data name="Body_Option_Slice" xml:space="preserve">
+        <value>Stück von 1 bis 8, im Uhrzeigersinn von oben</value>
+    </data>
+    <data name="Body_Option_Text" xml:space="preserve">
+        <value>Der Name, der geteilt wird, bis zu 20 Zeichen</value>
+    </data>
+    <data name="Body_Option_Grid" xml:space="preserve">
+        <value>Rastergröße von 2 bis 4</value>
+    </data>
+    <data name="Header_Option_Grid" xml:space="preserve">
+        <value>raster</value>
+    </data>
+    <data name="Body_Notice_NotFound" xml:space="preserve">
+        <value>In den letzten 10 Nachrichten wurde kein Bild gefunden.</value>
+    </data>
+    <data name="Body_Notice_TooLarge" xml:space="preserve">
+        <value>Das Bild ist größer als 25 MB oder hat mehr als 300 Frames.</value>
+    </data>
+    <data name="Body_Notice_NotAnimated" xml:space="preserve">
+        <value>Dieser Befehl braucht ein animiertes Bild.</value>
+    </data>
+    <data name="Body_Notice_InvalidOption" xml:space="preserve">
+        <value>Eine Option liegt außerhalb des erlaubten Bereichs.</value>
+    </data>
+    <data name="Body_Notice_Unreadable" xml:space="preserve">
+        <value>Das Bild konnte nicht heruntergeladen oder gelesen werden.</value>
+    </data>
+    <data name="Body_Notice_ResultTooLarge" xml:space="preserve">
+        <value>Das Ergebnis ist zu groß zum Posten.</value>
+    </data>
+    <data name="Body_Notice_PostFailed" xml:space="preserve">
+        <value>Das Bild konnte nicht gepostet werden.</value>
+    </data>
+</root>

@@ -6,7 +6,8 @@ namespace Demolite.Discord.Images.Effects;
 
 public sealed class MemeEffect(IMemeLayout layout) : IMemeEffect
 {
-	private const uint MaxGridWidth = 1920;
+	private const uint MaxGridWidth = 2000;
+	private const uint Border = 10;
 	private const double CaptionBarRatio = 0.2;
 	private const double CaptionTextRatio = 0.8;
 	private const double CaptionWidthRatio = 0.9;
@@ -15,7 +16,7 @@ public sealed class MemeEffect(IMemeLayout layout) : IMemeEffect
 
 	/// <summary>
 	/// Replaces every frame with a grid of captioned panels. All frames use the same panels and keep their display time.
-	/// The grid is at most 1920 pixels wide.
+	/// Each image has a white border. The grid is at most 2000 pixels wide.
 	/// </summary>
 	public void Apply(LoadedImage image, string text, int grid)
 	{
@@ -35,13 +36,13 @@ public sealed class MemeEffect(IMemeLayout layout) : IMemeEffect
 	}
 
 	/// <summary>
-	/// Returns the even panel width, so the grid fits into the maximum width.
+	/// Returns the even panel image width, so the grid with all borders fits into the maximum width.
 	/// </summary>
 	private static uint PanelWidthOf(uint imageWidth, int grid)
-		=> Math.Max(2, Math.Min(imageWidth, MaxGridWidth / (uint)grid) / 2 * 2);
+		=> Math.Max(2, Math.Min(imageWidth, MaxGridWidth / (uint)grid - 2 * Border) / 2 * 2);
 
 	/// <summary>
-	/// Builds the grid for one frame: each panel shows two image halves with its caption bar below.
+	/// Builds the grid for one frame. Each cell shows two image halves inside a white border, with the caption bar below.
 	/// </summary>
 	private static MagickImage CreateGrid(
 		IMagickImage<byte> frame,
@@ -51,8 +52,9 @@ public sealed class MemeEffect(IMemeLayout layout) : IMemeEffect
 		int grid)
 	{
 		using var halves = new FrameHalves(frame, panelWidth);
-		var cellHeight = halves.Height + captionBars[0].Height;
-		var canvas = new MagickImage(MagickColors.White, panelWidth * (uint)grid, cellHeight * (uint)grid)
+		var cellWidth = panelWidth + 2 * Border;
+		var cellHeight = halves.Height + 2 * Border + captionBars[0].Height;
+		var canvas = new MagickImage(MagickColors.White, cellWidth * (uint)grid, cellHeight * (uint)grid)
 		{
 			AnimationDelay = frame.AnimationDelay,
 			AnimationTicksPerSecond = frame.AnimationTicksPerSecond
@@ -60,12 +62,12 @@ public sealed class MemeEffect(IMemeLayout layout) : IMemeEffect
 
 		for (var index = 0; index < panels.Count; index++)
 		{
-			var x = (int)(index % grid * panelWidth);
-			var y = (int)(index / grid * cellHeight);
+			var x = (int)(index % grid * cellWidth + Border);
+			var y = (int)(index / grid * cellHeight + Border);
 
 			canvas.Composite(halves.Of(panels[index].Left), x, y, CompositeOperator.Copy);
 			canvas.Composite(halves.Of(panels[index].Right), x + (int)panelWidth / 2, y, CompositeOperator.Copy);
-			canvas.Composite(captionBars[index], x, y + (int)halves.Height, CompositeOperator.Copy);
+			canvas.Composite(captionBars[index], x, y + (int)(halves.Height + Border), CompositeOperator.Copy);
 		}
 
 		return canvas;
