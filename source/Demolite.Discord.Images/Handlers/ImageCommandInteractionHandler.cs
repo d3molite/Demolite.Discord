@@ -46,7 +46,7 @@ public sealed class ImageCommandInteractionHandler(
 	{
 		try
 		{
-			var result = await commandService.RunAsync(command, slashCommand.Channel.Id);
+			var result = await commandService.RunAsync(command, slashCommand.Channel.Id, slashCommand.AttachmentSizeLimit);
 
 			if (!result.IsSuccess)
 				return result.Error!.Code;

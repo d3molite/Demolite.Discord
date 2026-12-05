@@ -22,10 +22,12 @@ public sealed class ImageCommandService(
 	private const int MinStrength = 1;
 	private const int MaxStrength = 10;
 
+	private static readonly int[] SquooshingFramesPerStrength = [40, 20, 10];
+
 	/// <summary>
 	/// Checks the options, finds and loads the newest image in the channel, applies the command's effect and encodes the result.
 	/// </summary>
-	public async Task<Result<EncodedImage>> RunAsync(ImageCommand command, ulong channelId)
+	public async Task<Result<EncodedImage>> RunAsync(ImageCommand command, ulong channelId, long uploadLimit)
 	{
 		if (!HasValidOptions(command))
 			return Failure(ImageErrors.InvalidOption, "An option is outside its allowed range.");
@@ -46,7 +48,27 @@ public sealed class ImageCommandService(
 		if (NeedsStillImage(command.Kind) && image.IsAnimated)
 			return Failure(ImageErrors.NotStill, "The command needs a still image.");
 
+		if (command.Kind == ImageCommandKind.Squooshing)
+			return SquooshWithinLimit(command, image, uploadLimit);
+
 		return Result<EncodedImage>.Success(ApplyAndEncode(command, image));
+	}
+
+	/// <summary>
+	/// Builds the squooshing animation with fewer frames per strength until the encoded GIF fits the upload limit.
+	/// </summary>
+	private Result<EncodedImage> SquooshWithinLimit(ImageCommand command, LoadedImage image, long uploadLimit)
+	{
+		foreach (var framesPerStrength in SquooshingFramesPerStrength)
+		{
+			effects.Squooshing.Apply(image, command.Scale, command.Strength, framesPerStrength);
+			var encoded = encoder.Encode(image);
+
+			if (encoded.Data.Length <= uploadLimit)
+				return Result<EncodedImage>.Success(encoded);
+		}
+
+		return Failure(ImageErrors.ResultTooLarge, "The squooshing animation is larger than the upload limit.");
 	}
 
 	private static bool HasValidOptions(ImageCommand command) => command.Kind switch
@@ -100,9 +122,6 @@ public sealed class ImageCommandService(
 				return encoder.Encode(image, StillFormat.Png);
 			case ImageCommandKind.Squoosh:
 				effects.Squoosh.Apply(image, command.Scale, command.Strength);
-				break;
-			case ImageCommandKind.Squooshing:
-				effects.Squooshing.Apply(image, command.Scale, command.Strength);
 				break;
 		}
 

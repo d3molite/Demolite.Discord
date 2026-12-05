@@ -5,7 +5,8 @@ namespace Demolite.Discord.Images.Interfaces;
 public interface ISquooshingEffect
 {
 	/// <summary>
-	/// Replaces the still image with an animation that squeezes it a little more in every frame.
+	/// Replaces the image with an animation built from its first frame that squeezes it a little more in every frame.
+	/// Fewer frames per strength squeeze more per frame, so the last frame is squeezed by the same amount.
 	/// </summary>
-	public void Apply(LoadedImage image, int scale, int strength);
+	public void Apply(LoadedImage image, int scale, int strength, int framesPerStrength);
 }

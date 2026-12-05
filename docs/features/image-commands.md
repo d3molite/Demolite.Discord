@@ -109,9 +109,19 @@ The commands are available in every configured guild.
 2. The image is first scaled down to at most 640 pixels wide, keeping the aspect ratio.
 3. The first frame is the unchanged image.
 4. Every following frame applies one more squoosh pass to the frame before it. A pass removes `scale ÷ 2 ÷ 10` percent.
-5. There are `strength × 10` squooshed frames after the first frame.
+5. There are `strength × 40` squooshed frames after the first frame.
 6. Each frame is shown for 50 ms.
 7. The animation plays once and stops on the last frame.
+8. If the GIF is larger than the guild's upload limit, it is built again with fewer frames. Each pass then removes more, so the image is squeezed by the same amount in the end:
+
+   | Try | Squooshed frames | A pass removes |
+   |---|---|---|
+   | 1 | `strength × 40` | `scale ÷ 2 ÷ 10` percent |
+   | 2 | `strength × 20` | `scale ÷ 2 ÷ 5` percent |
+   | 3 | `strength × 10` | `scale ÷ 2 ÷ 2.5` percent |
+
+9. If the third try is still too large, the user gets the notice that the result is too large.
+10. The upload limit is the one Discord sends with the command. It depends on the guild's boost level.
 
 ## Output
 
