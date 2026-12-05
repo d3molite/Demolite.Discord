@@ -1,8 +1,8 @@
-﻿using Demolite.Discord.Core.Bot.Handlers;
+﻿using Demolite.Discord.AntiSpam.Extensions;
+using Demolite.Discord.BanSync.Extensions;
+using Demolite.Discord.Core.Bot.Handlers;
 using Demolite.Discord.Core.Configuration;
-using Demolite.Discord.Core.Helpers.Cache;
-using Demolite.Discord.Core.Interfaces;
-using Demolite.Discord.Core.Services;
+using Demolite.Discord.Logging.Extensions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using NetCord.Gateway;
@@ -26,17 +26,9 @@ builder.Services.AddDiscordGateway(options =>
 	}
 );
 
-builder.Services.AddSingleton<ChannelMessageCache>();
-builder.Services.AddGatewayHandler<MessageCreateHandler>();
-builder.Services.AddSingleton<ILoggingService, LoggingService>();
-builder.Services.AddGatewayHandler<AntiSpamHandler>();
-builder.Services.AddGatewayHandler<MessageDeleteHandler>();
-builder.Services.AddGatewayHandler<MessageDeleteBulkHandler>();
-builder.Services.AddGatewayHandler<MessageEditHandler>();
-builder.Services.AddGatewayHandler<UserBanAddHandler>();
-builder.Services.AddGatewayHandler<UserBanRemoveHandler>();
-builder.Services.AddGatewayHandler<UserJoinHandler>();
-builder.Services.AddGatewayHandler<UserLeaveHandler>();
+builder.Services.AddModerationLogging();
+builder.Services.AddAntiSpam();
+builder.Services.AddBanSync();
 
 builder.Services.AddGatewayHandler<NicknameChangeHandler>();
 
