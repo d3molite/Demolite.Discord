@@ -9,6 +9,7 @@ public sealed class TestMessageBuilder
 	private static readonly RestClient RestClient = new();
 
 	private readonly List<JsonAttachment> _attachments = [];
+	private readonly List<JsonEmbed> _embeds = [];
 	private readonly List<JsonMessageSticker> _stickers = [];
 
 	private ulong _guildId = 1;
@@ -68,15 +69,39 @@ public sealed class TestMessageBuilder
 	/// Adds an attachment with the file name and size in bytes.
 	/// </summary>
 	public TestMessageBuilder WithAttachment(string fileName, int size)
+		=> WithAttachment(fileName, size, string.Empty);
+
+	/// <summary>
+	/// Adds an attachment with the file name, size in bytes and download URL.
+	/// </summary>
+	public TestMessageBuilder WithAttachment(string fileName, int size, string url)
 	{
 		_attachments.Add(new JsonAttachment
 		{
 			Id = (ulong)_attachments.Count + 1,
 			FileName = fileName,
 			Size = size,
-			Url = string.Empty,
+			Url = url,
 			ProxyUrl = string.Empty
 		});
+		return this;
+	}
+
+	/// <summary>
+	/// Adds an embed that shows an image with the URL.
+	/// </summary>
+	public TestMessageBuilder WithEmbedImage(string url)
+	{
+		_embeds.Add(new JsonEmbed { Image = new JsonEmbedImage { Url = url } });
+		return this;
+	}
+
+	/// <summary>
+	/// Adds an embed that shows a thumbnail with the URL.
+	/// </summary>
+	public TestMessageBuilder WithEmbedThumbnail(string url)
+	{
+		_embeds.Add(new JsonEmbed { Thumbnail = new JsonEmbedThumbnail { Url = url } });
 		return this;
 	}
 
@@ -103,7 +128,7 @@ public sealed class TestMessageBuilder
 				Author = new JsonUser { Id = _authorId, Username = _authorName },
 				Attachments = [.._attachments],
 				Stickers = [.._stickers],
-				Embeds = [],
+				Embeds = [.._embeds],
 				MentionedUsers = [],
 				MentionedRoleIds = []
 			},

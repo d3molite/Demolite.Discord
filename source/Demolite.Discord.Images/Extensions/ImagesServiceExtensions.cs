@@ -1,3 +1,6 @@
+using Demolite.Discord.Images.Interfaces;
+using Demolite.Discord.Images.Repositories;
+using Demolite.Discord.Images.Services;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Demolite.Discord.Images.Extensions;
@@ -9,5 +12,7 @@ public static class ImagesServiceExtensions
 	/// </summary>
 	public static void AddImages(this IServiceCollection collection)
 	{
+		collection.AddSingleton<IChannelMessageRepository, ChannelMessageRepository>();
+		collection.AddSingleton<IImageFinder, ImageFinder>();
 	}
 }
