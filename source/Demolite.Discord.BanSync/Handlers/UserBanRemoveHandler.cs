@@ -1,11 +1,11 @@
 using Demolite.Discord.Core.Configuration;
-using Demolite.Discord.Core.Interfaces;
+using Demolite.Discord.Logging.Interfaces;
 using NetCord;
 using NetCord.Gateway;
 using NetCord.Hosting.Gateway;
 using NetCord.Rest;
 
-namespace Demolite.Discord.Core.Bot.Handlers;
+namespace Demolite.Discord.BanSync.Handlers;
 
 public class UserBanRemoveHandler(ILoggingService loggingService, GuildConfig[] configs, RestClient client) : IGuildBanRemoveGatewayHandler
 {
