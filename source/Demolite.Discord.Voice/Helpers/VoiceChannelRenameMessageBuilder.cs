@@ -1,4 +1,5 @@
 using Demolite.Discord.Core.Extensions;
+using Demolite.Discord.Voice.Interfaces;
 using Demolite.Discord.Voice.Resources;
 using NetCord;
 using NetCord.Rest;
@@ -14,8 +15,18 @@ public class VoiceChannelRenameMessageBuilder
     public static InteractionCallbackProperties NotInVoice(string? culture)
         => Ephemeral(VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Body_VoiceRename_NotInVoice, culture));
 
-    public static InteractionCallbackProperties Success(string? culture)
-        => Ephemeral(VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Body_VoiceRename_Success, culture));
+    /// <summary>
+    /// Creates the private notice that tells the user how the rename went.
+    /// </summary>
+    public static InteractionCallbackProperties Notice(VoiceRenameOutcome outcome, string? culture)
+        => Ephemeral(outcome switch
+        {
+            VoiceRenameOutcome.Renamed => VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Body_VoiceRename_Success, culture),
+            VoiceRenameOutcome.NotAllowed => VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Body_VoiceRename_NotInVoice, culture),
+            VoiceRenameOutcome.EmptyName => VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Body_VoiceRename_EmptyName, culture),
+            VoiceRenameOutcome.LimitReached => VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Body_VoiceRename_LimitReached, culture),
+            _ => VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Body_VoiceRename_Failed, culture)
+        });
 
     private static InteractionCallbackProperties Ephemeral(string content)
         => InteractionCallback.Message(new InteractionMessageProperties { Content = content, Flags = MessageFlags.Ephemeral });
@@ -44,6 +55,8 @@ public class VoiceChannelRenameMessageBuilder
                 new TextInputProperties(InputId, TextInputStyle.Short)
                 {
                     Value = currentName,
+                    Required = true,
+                    MinLength = 1,
                     MaxLength = 90
                 })
         ]);

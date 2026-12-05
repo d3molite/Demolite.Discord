@@ -29,4 +29,13 @@
         <data name="Body_VoiceRename_Success" xml:space="preserve">
         <value>Kanal umbenannt.</value>
     </data>
+    <data name="Body_VoiceRename_EmptyName" xml:space="preserve">
+        <value>Der Name darf nicht leer sein.</value>
+    </data>
+    <data name="Body_VoiceRename_LimitReached" xml:space="preserve">
+        <value>Dieser Kanal wurde zu oft umbenannt. Versuche es in ein paar Minuten erneut.</value>
+    </data>
+    <data name="Body_VoiceRename_Failed" xml:space="preserve">
+        <value>Der Kanal konnte nicht umbenannt werden.</value>
+    </data>
 </root>

@@ -1,6 +1,7 @@
 using Demolite.Discord.Core.Configuration;
 using Demolite.Discord.Core.Extensions;
 using Demolite.Discord.Voice.Helpers;
+using Demolite.Discord.Voice.Interfaces;
 using NetCord;
 using NetCord.Rest;
 using NetCord.Services.ComponentInteractions;
@@ -9,7 +10,7 @@ namespace Demolite.Discord.Voice.Modules;
 
 public sealed class VoiceChannelRenameButtonModule(
     Dictionary<ulong, GuildConfig> guildConfigs,
-    VoiceChannelRenameAccessChecker access,
+    IVoiceChannelRenameAccessChecker access,
     RestClient client) :  ComponentInteractionModule<ButtonInteractionContext>
 {
     [ComponentInteraction(VoiceChannelRenameMessageBuilder.ButtonId)]

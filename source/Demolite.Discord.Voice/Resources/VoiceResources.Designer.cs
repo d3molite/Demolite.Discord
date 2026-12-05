@@ -112,5 +112,32 @@ namespace Demolite.Discord.Voice.Resources {
                 return ResourceManager.GetString("Header_VoiceRename_Modal", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The name must not be empty..
+        /// </summary>
+        public static string Body_VoiceRename_EmptyName {
+            get {
+                return ResourceManager.GetString("Body_VoiceRename_EmptyName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This channel was renamed too often. Try again in a few minutes..
+        /// </summary>
+        public static string Body_VoiceRename_LimitReached {
+            get {
+                return ResourceManager.GetString("Body_VoiceRename_LimitReached", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The channel could not be renamed..
+        /// </summary>
+        public static string Body_VoiceRename_Failed {
+            get {
+                return ResourceManager.GetString("Body_VoiceRename_Failed", resourceCulture);
+            }
+        }
     }
 }

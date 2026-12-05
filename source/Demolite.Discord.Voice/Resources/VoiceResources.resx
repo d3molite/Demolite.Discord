@@ -36,4 +36,13 @@
         <data name="Body_VoiceRename_Success" xml:space="preserve">
         <value>Channel renamed.</value>
     </data>
+    <data name="Body_VoiceRename_EmptyName" xml:space="preserve">
+        <value>The name must not be empty.</value>
+    </data>
+    <data name="Body_VoiceRename_LimitReached" xml:space="preserve">
+        <value>This channel was renamed too often. Try again in a few minutes.</value>
+    </data>
+    <data name="Body_VoiceRename_Failed" xml:space="preserve">
+        <value>The channel could not be renamed.</value>
+    </data>
 </root>
