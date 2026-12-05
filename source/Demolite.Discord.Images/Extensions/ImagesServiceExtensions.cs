@@ -22,5 +22,6 @@ public static class ImagesServiceExtensions
 		collection.AddSingleton<IReverseEffect, ReverseEffect>();
 		collection.AddSingleton<ISpeedEffect, SpeedEffect>();
 		collection.AddSingleton<IJpegEffect, JpegEffect>();
+		collection.AddSingleton<IMandalaEffect, MandalaEffect>();
 	}
 }
