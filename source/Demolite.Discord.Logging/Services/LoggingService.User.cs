@@ -141,6 +141,30 @@ public partial class LoggingService
 	}
 
 	/// <summary>
+	/// Logs in the critical log channel that the bot's nickname could not be set, with the reason.
+	/// </summary>
+	public Task LogNicknameFailed(ulong guildId, string nickname, string reason)
+	{
+		var culture = GetLoggingCulture(guildId);
+
+		return LogCritical(guildId, [RedEmbed(Field(
+			Resources.GetResource(_ => LoggingResource.Header_NicknameFailed, culture),
+			Resources.GetResource(_ => LoggingResource.Body_NicknameFailed, culture).Format(nickname, reason)))]);
+	}
+
+	/// <summary>
+	/// Logs in the critical log channel that the bot's nickname could not be reset, with the reason.
+	/// </summary>
+	public Task LogNicknameResetFailed(ulong guildId, string reason)
+	{
+		var culture = GetLoggingCulture(guildId);
+
+		return LogCritical(guildId, [RedEmbed(Field(
+			Resources.GetResource(_ => LoggingResource.Header_NicknameFailed, culture),
+			Resources.GetResource(_ => LoggingResource.Body_NicknameResetFailed, culture).Format(reason)))]);
+	}
+
+	/// <summary>
 	/// Creates a red embed with the fields.
 	/// </summary>
 	private static EmbedProperties RedEmbed(params EmbedFieldProperties[] fields)

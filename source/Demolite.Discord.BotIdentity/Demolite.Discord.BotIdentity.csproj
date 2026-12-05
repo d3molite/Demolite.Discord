@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Demolite.Discord.Core\Demolite.Discord.Core.csproj" />
+      <ProjectReference Include="..\Demolite.Discord.Logging\Demolite.Discord.Logging.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Demolite.Core" Version="0.2.0" />
+    </ItemGroup>
+
+</Project>

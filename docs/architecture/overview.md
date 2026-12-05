@@ -18,8 +18,9 @@ Each feature lives in its own project. A feature project offers one registration
 
 | Project | Content | Depends on |
 |---|---|---|
-| Core | Configuration, Bot Identity, shared embed and language helpers | none |
+| Core | Configuration, presence, shared embed and language helpers | none |
 | Logging | Logging, message cache | Core |
+| BotIdentity | Bot Identity nickname | Core, Logging |
 | AntiSpam | Anti-Spam | Core, Logging |
 | BanSync | Ban Sync | Core, Logging |
 | Voice | Voice Channels | Core |

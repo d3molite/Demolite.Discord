@@ -12,20 +12,29 @@ namespace Demolite.Discord.Logging.Extensions;
 public static class LoggingServiceExtensions
 {
 	/// <summary>
-	/// Registers the logging service, the message cache and the gateway handlers of the logging feature.
+	/// Registers the logging service and the gateway handlers that log moderation events.
 	/// </summary>
 	public static void AddModerationLogging(this IServiceCollection collection)
 	{
-		collection.TryAddSingleton(TimeProvider.System);
-		collection.AddSingleton<ILogMessageBuilder, LogMessageBuilder>();
-		collection.AddSingleton<ILogChannelRepository, LogChannelRepository>();
-		collection.AddSingleton<ChannelMessageCache>();
+		collection.AddLogService();
 		collection.AddGatewayHandler<MessageCreateHandler>();
-		collection.AddSingleton<ILoggingService, LoggingService>();
 		collection.AddGatewayHandler<MessageDeleteHandler>();
 		collection.AddGatewayHandler<MessageDeleteBulkHandler>();
 		collection.AddGatewayHandler<MessageEditHandler>();
 		collection.AddGatewayHandler<UserJoinHandler>();
 		collection.AddGatewayHandler<UserLeaveHandler>();
+	}
+
+	/// <summary>
+	/// Registers only the logging service, for features that write log entries without logging moderation events.
+	/// Can be called more than once.
+	/// </summary>
+	public static void AddLogService(this IServiceCollection collection)
+	{
+		collection.TryAddSingleton(TimeProvider.System);
+		collection.TryAddSingleton<ILogMessageBuilder, LogMessageBuilder>();
+		collection.TryAddSingleton<ILogChannelRepository, LogChannelRepository>();
+		collection.TryAddSingleton<ChannelMessageCache>();
+		collection.TryAddSingleton<ILoggingService, LoggingService>();
 	}
 }

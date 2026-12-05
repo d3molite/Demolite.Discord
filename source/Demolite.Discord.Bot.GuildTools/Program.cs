@@ -1,4 +1,4 @@
-﻿using Demolite.Discord.Core.Bot.Handlers;
+﻿using Demolite.Discord.BotIdentity.Extensions;
 using Demolite.Discord.Core.Configuration;
 using Demolite.Discord.Feedback.Extensions;
 using Demolite.Discord.Voice.Extensions;
@@ -28,7 +28,7 @@ builder.Services.AddDiscordGateway(options =>
 	}
 );
 
-builder.Services.AddGatewayHandler<NicknameChangeHandler>();
+builder.Services.AddBotIdentity();
 
 builder.Services.AddComponentInteractions<ModalInteraction, ModalInteractionContext>();
 builder.Services.AddComponentInteractions<ButtonInteraction, ButtonInteractionContext>();

@@ -1,6 +1,6 @@
 ﻿using Demolite.Discord.AntiSpam.Extensions;
 using Demolite.Discord.BanSync.Extensions;
-using Demolite.Discord.Core.Bot.Handlers;
+using Demolite.Discord.BotIdentity.Extensions;
 using Demolite.Discord.Core.Configuration;
 using Demolite.Discord.Logging.Extensions;
 using Microsoft.Extensions.DependencyInjection;
@@ -29,8 +29,7 @@ builder.Services.AddDiscordGateway(options =>
 builder.Services.AddModerationLogging();
 builder.Services.AddAntiSpam();
 builder.Services.AddBanSync();
-
-builder.Services.AddGatewayHandler<NicknameChangeHandler>();
+builder.Services.AddBotIdentity();
 
 var host = builder.Build();
 

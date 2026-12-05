@@ -143,4 +143,13 @@
     <data name="Body_UnbanSyncFailed" xml:space="preserve">
         <value>Die Entbannung von {0} aus {1} konnte nicht synchronisiert werden. Grund: {2}</value>
     </data>
+    <data name="Header_NicknameFailed" xml:space="preserve">
+        <value>Nickname fehlgeschlagen</value>
+    </data>
+    <data name="Body_NicknameFailed" xml:space="preserve">
+        <value>Der Nickname "{0}" konnte nicht gesetzt werden. Grund: {1}</value>
+    </data>
+    <data name="Body_NicknameResetFailed" xml:space="preserve">
+        <value>Der Nickname konnte nicht zurückgesetzt werden. Grund: {0}</value>
+    </data>
 </root>

@@ -46,6 +46,16 @@ public interface ILoggingService
 	/// </summary>
 	public Task LogUnbanSyncFailed(ulong guildId, User user, string originGuildName, string reason);
 
+	/// <summary>
+	/// Logs in the critical log channel that the bot's nickname could not be set, with the reason.
+	/// </summary>
+	public Task LogNicknameFailed(ulong guildId, string nickname, string reason);
+
+	/// <summary>
+	/// Logs in the critical log channel that the bot's nickname could not be reset, with the reason.
+	/// </summary>
+	public Task LogNicknameResetFailed(ulong guildId, string reason);
+
 	public Task LogUserJoined(ulong guildId, User user);
 
 	public Task LogUserLeft(ulong guildId, User user);

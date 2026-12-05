@@ -82,7 +82,7 @@ Shows the user, the channel and the reason the deletion failed, in red.
 Logged in the guild where the ban or unban sync failed. Shows the user, the original guild and the reason, in red.
 
 ### Nickname failed
-Shows the nickname the bot tried to set and the reason, in red.
+Shows the nickname the bot tried to set and the reason, in red. If the bot tried to reset its nickname, the entry says that the nickname could not be reset, with the reason.
 
 ### Feedback failed
 Shows the user who sent the feedback and the reason, in red. The feedback text is not shown.

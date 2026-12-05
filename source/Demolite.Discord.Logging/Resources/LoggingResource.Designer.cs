@@ -427,6 +427,33 @@ namespace Demolite.Discord.Logging.Resources {
                 return ResourceManager.GetString("Body_UnbanSyncFailed", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nickname failed.
+        /// </summary>
+        public static string Header_NicknameFailed {
+            get {
+                return ResourceManager.GetString("Header_NicknameFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The nickname &quot;{0}&quot; could not be set. Reason: {1}.
+        /// </summary>
+        public static string Body_NicknameFailed {
+            get {
+                return ResourceManager.GetString("Body_NicknameFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The nickname could not be reset. Reason: {0}.
+        /// </summary>
+        public static string Body_NicknameResetFailed {
+            get {
+                return ResourceManager.GetString("Body_NicknameResetFailed", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Channel created.

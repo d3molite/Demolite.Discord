@@ -203,6 +203,28 @@ public class LoggingServiceTests
 		Assert.AreEqual(new Color(0xFF0000), LoggedEmbed().Color);
 	}
 
+	[TestMethod]
+	public async Task LogNicknameFailed_AnyFailure_LogsNicknameAndReasonInRed()
+	{
+		await _service.LogNicknameFailed(GuardedGuildId, "Guard", "Missing Permissions");
+
+		CollectionAssert.AreEqual(
+			new[] { "The nickname \"Guard\" could not be set. Reason: Missing Permissions" },
+			LoggedFieldValues());
+		Assert.AreEqual(new Color(0xFF0000), LoggedEmbed().Color);
+	}
+
+	[TestMethod]
+	public async Task LogNicknameResetFailed_AnyFailure_LogsResetAndReasonInRed()
+	{
+		await _service.LogNicknameResetFailed(GuardedGuildId, "Missing Permissions");
+
+		CollectionAssert.AreEqual(
+			new[] { "The nickname could not be reset. Reason: Missing Permissions" },
+			LoggedFieldValues());
+		Assert.AreEqual(new Color(0xFF0000), LoggedEmbed().Color);
+	}
+
 	private static TestMessageBuilder Message()
 		=> new TestMessageBuilder().InGuild(GuardedGuildId).InChannel(MessageChannelId).WithId(MessageId);
 
