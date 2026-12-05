@@ -7,8 +7,8 @@ Each host is a separate bot with its own Discord token. A host picks the feature
 | Host | Features |
 |---|---|
 | GuildGuard | Logging, Anti-Spam, Ban Sync, Bot Identity |
-| GuildTools | Voice Channels, Feedback, Bot Identity |
-| EggBot | Image Commands, Bot Identity |
+| GuildTools | Voice Channels, Feedback, Reactions, Bot Identity |
+| EggBot | Image Commands, Reactions, Bot Identity |
 | Test | All features, for manual testing on Discord |
 
 GuildGuard, GuildTools and EggBot run as Docker containers, one compose file per host.
@@ -27,6 +27,7 @@ Each feature lives in its own project. A feature project offers one registration
 | Voice | Voice Channels | Core |
 | Feedback | Feedback | Core, Logging |
 | Images | Image Commands | Core |
+| Reactions | Reactions | Core |
 
 Each feature project has a matching test project.
 
@@ -58,6 +59,7 @@ Within a feature project:
    - default log channel and critical log channel, optional, shared by both bots
    - guard section: honeypot channel, anti-spam exception prefixes
    - tools section: voice trigger channel, rename allowed, voice delete delay, feedback channel
+   - reactions: a list of entries with trigger, reply text, emoji and chance
 
 ### Secrets
 The bot token is never stored in `appsettings.json` or anywhere in the repository.
