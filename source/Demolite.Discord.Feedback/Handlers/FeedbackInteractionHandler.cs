@@ -1,72 +1,53 @@
-using System.Diagnostics.CodeAnalysis;
-using System.Resources;
 using Demolite.Discord.Core.Configuration;
 using Demolite.Discord.Core.Extensions;
-using Demolite.Discord.Feedback.Resources;
+using Demolite.Discord.Feedback.Interfaces;
 using NetCord;
-using NetCord.Gateway;
 using NetCord.Hosting.Gateway;
 using NetCord.Rest;
 
 namespace Demolite.Discord.Feedback.Handlers;
 
 public class FeedbackInteractionHandler(
-    GatewayClient client,
-    Dictionary<ulong, GuildConfig> guildConfigs) : IInteractionCreateGatewayHandler
+    Dictionary<ulong, GuildConfig> guildConfigs,
+    IFeedbackService feedbackService) : IInteractionCreateGatewayHandler
 {
-    private static ResourceManager Resources => FeedbackResources.ResourceManager;
-
     public async ValueTask HandleAsync(Interaction interaction)
     {
+        if (interaction.GuildId is not { } guildId)
+            return;
+
         switch (interaction)
         {
             case SlashCommandInteraction { Data.Name: FeedbackCommand.Name } command:
-                await ShowModalAsync(command);
+                await ShowModalAsync(command, guildId);
                 break;
             case ModalInteraction { Data.CustomId: FeedbackCommand.ModalId } modal:
-                await ForwardFeedbackAsync(modal);
+                await SendFeedbackAsync(modal, guildId);
                 break;
         }
     }
 
-    private async Task ShowModalAsync(SlashCommandInteraction command)
+    /// <summary>
+    /// Opens the feedback form, or tells the user privately that feedback is not available.
+    /// </summary>
+    private async Task ShowModalAsync(SlashCommandInteraction command, ulong guildId)
     {
-        if (!TryGetFeedbackChannel(command.GuildId, out var config, out _))
-            return;
+        var culture = guildConfigs.GetLoggingCulture(guildId);
 
-        await command.SendResponseAsync(InteractionCallback.Modal(FeedbackCommand.CreateModal(config.LoggingCulture)));
+        var response = feedbackService.IsAvailable(guildId)
+            ? InteractionCallback.Modal(FeedbackCommand.CreateModal(culture))
+            : FeedbackCommand.Notice(FeedbackOutcome.NotAvailable, culture);
+
+        await command.SendResponseAsync(response);
     }
 
-    private async Task ForwardFeedbackAsync(ModalInteraction modal)
+    /// <summary>
+    /// Sends the entered feedback and tells the user privately how it went.
+    /// </summary>
+    private async Task SendFeedbackAsync(ModalInteraction modal, ulong guildId)
     {
-        if (!TryGetFeedbackChannel(modal.GuildId, out var config, out var channelId))
-            return;
+        var outcome = await feedbackService.SendAsync(guildId, modal.User, FeedbackCommand.ReadText(modal));
 
-        var message = FeedbackCommand.CreateMessage(modal.User.Id, FeedbackCommand.ReadText(modal), config.LoggingCulture);
-        await client.Rest.SendMessageAsync(channelId, message);
-
-        await modal.SendResponseAsync(InteractionCallback.Message(new InteractionMessageProperties
-        {
-            Content = Resources.GetResource(_ => FeedbackResources.Body_FeedbackThanks, config.LoggingCulture),
-            Flags = MessageFlags.Ephemeral
-        }));
-    }
-
-    private bool TryGetFeedbackChannel(
-        ulong? guildId,
-        [NotNullWhen(true)] out GuildConfig? config,
-        out ulong channelId)
-    {
-        config = null;
-        channelId = 0;
-
-        if (guildId is not { } id || !guildConfigs.TryGetValue(id, out config))
-            return false;
-
-        if (config.ToolsConfig?.FeedbackChannelId is not { } feedbackChannelId)
-            return false;
-
-        channelId = feedbackChannelId;
-        return true;
+        await modal.SendResponseAsync(FeedbackCommand.Notice(outcome, guildConfigs.GetLoggingCulture(guildId)));
     }
 }

@@ -1,5 +1,7 @@
+using System.Globalization;
 using System.Resources;
 using Demolite.Discord.Core.Extensions;
+using Demolite.Discord.Feedback.Interfaces;
 using Demolite.Discord.Feedback.Resources;
 using NetCord;
 using NetCord.Rest;
@@ -42,14 +44,32 @@ public static class FeedbackCommand
             .Single(input => input.CustomId == TextInputId)
             .Value;
 
-    public static MessageProperties CreateMessage(ulong userId, string text, string? culture)
+    /// <summary>
+    /// Creates the private notice that tells the user how sending the feedback went.
+    /// </summary>
+    public static InteractionCallbackProperties Notice(FeedbackOutcome outcome, string? culture)
+        => InteractionCallback.Message(new InteractionMessageProperties
+        {
+            Content = outcome switch
+            {
+                FeedbackOutcome.Sent => Resources.GetResource(_ => FeedbackResources.Body_FeedbackThanks, culture),
+                FeedbackOutcome.NotAvailable => Resources.GetResource(_ => FeedbackResources.Body_FeedbackNotAvailable, culture),
+                _ => Resources.GetResource(_ => FeedbackResources.Body_FeedbackFailed, culture)
+            },
+            Flags = MessageFlags.Ephemeral
+        });
+
+    /// <summary>
+    /// Creates the feedback post that names the user and the UTC date, with the text split into numbered parts.
+    /// </summary>
+    public static MessageProperties CreateMessage(ulong userId, string text, DateTimeOffset sentAt, string? culture)
     {
         var chunks = SplitAtWordBorders(text, MaxChunkLength).ToList();
 
         return new MessageProperties
         {
             Content = Resources.GetResource(_ => FeedbackResources.Header_Feedback, culture)
-                .Format($"<@{userId}>", DateTime.Now.ToString("dd.MM.yyyy")),
+                .Format($"<@{userId}>", sentAt.UtcDateTime.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture)),
             Embeds = chunks.Select((chunk, i) => CreateChunkEmbed(chunk, i + 1, chunks.Count)).ToList(),
             AllowedMentions = AllowedMentionsProperties.None
         };

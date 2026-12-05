@@ -30,6 +30,12 @@
     <data name="Body_FeedbackThanks" xml:space="preserve">
         <value>Thank you for your feedback.</value>
     </data>
+    <data name="Body_FeedbackNotAvailable" xml:space="preserve">
+        <value>Feedback is not available on this server.</value>
+    </data>
+    <data name="Body_FeedbackFailed" xml:space="preserve">
+        <value>Your feedback could not be sent.</value>
+    </data>
     <data name="Header_FeedbackModal" xml:space="preserve">
         <value>Feedback</value>
     </data>

@@ -85,6 +85,24 @@ namespace Demolite.Discord.Feedback.Resources {
                 return ResourceManager.GetString("Body_FeedbackThanks", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Feedback is not available on this server..
+        /// </summary>
+        public static string Body_FeedbackNotAvailable {
+            get {
+                return ResourceManager.GetString("Body_FeedbackNotAvailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Your feedback could not be sent..
+        /// </summary>
+        public static string Body_FeedbackFailed {
+            get {
+                return ResourceManager.GetString("Body_FeedbackFailed", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Feedback from {0} on {1}.

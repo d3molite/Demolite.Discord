@@ -17,6 +17,12 @@
     <data name="Body_FeedbackThanks" xml:space="preserve">
         <value>Vielen Dank für dein Feedback.</value>
     </data>
+    <data name="Body_FeedbackNotAvailable" xml:space="preserve">
+        <value>Feedback ist auf diesem Server nicht verfügbar.</value>
+    </data>
+    <data name="Body_FeedbackFailed" xml:space="preserve">
+        <value>Dein Feedback konnte nicht gesendet werden.</value>
+    </data>
     <data name="Body_FeedbackCommandDescription" xml:space="preserve">
         <value>Sende Feedback an das Server-Team</value>
     </data>
