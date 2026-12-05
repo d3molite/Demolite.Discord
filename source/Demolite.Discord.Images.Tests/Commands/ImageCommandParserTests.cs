@@ -16,6 +16,8 @@ public class ImageCommandParserTests
 	[DataRow("needsmorejpeg", ImageCommandKind.NeedsMoreJpeg)]
 	[DataRow("mandala", ImageCommandKind.Mandala)]
 	[DataRow("memeify", ImageCommandKind.Memeify)]
+	[DataRow("squoosh", ImageCommandKind.Squoosh)]
+	[DataRow("squooshing", ImageCommandKind.Squooshing)]
 	public void TryParse_KnownName_ReturnsCommandKind(string name, ImageCommandKind kind)
 	{
 		var parsed = ImageCommandParser.TryParse(name, new Dictionary<string, string>(), out var command);
@@ -66,6 +68,27 @@ public class ImageCommandParserTests
 
 		Assert.AreEqual("donald", command.Text);
 		Assert.AreEqual(4, command.Grid);
+	}
+
+	[TestMethod]
+	public void TryParse_ScaleAndStrengthGiven_ReadsBoth()
+	{
+		ImageCommandParser.TryParse(
+			"squoosh",
+			new Dictionary<string, string> { ["scale"] = "80", ["strength"] = "5" },
+			out var command);
+
+		Assert.AreEqual(80, command.Scale);
+		Assert.AreEqual(5, command.Strength);
+	}
+
+	[TestMethod]
+	public void TryParse_NoScaleAndStrength_UsesScale25AndStrength2()
+	{
+		ImageCommandParser.TryParse("squooshing", new Dictionary<string, string>(), out var command);
+
+		Assert.AreEqual(25, command.Scale);
+		Assert.AreEqual(2, command.Strength);
 	}
 
 	[TestMethod]

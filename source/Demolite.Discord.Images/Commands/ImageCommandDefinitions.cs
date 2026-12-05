@@ -30,6 +30,8 @@ public static class ImageCommandDefinitions
 		ImageCommandKind.GifSpeed => Resources.GetResource(_ => ImageResources.Body_Command_GifSpeed, culture),
 		ImageCommandKind.NeedsMoreJpeg => Resources.GetResource(_ => ImageResources.Body_Command_NeedsMoreJpeg, culture),
 		ImageCommandKind.Mandala => Resources.GetResource(_ => ImageResources.Body_Command_Mandala, culture),
+		ImageCommandKind.Squoosh => Resources.GetResource(_ => ImageResources.Body_Command_Squoosh, culture),
+		ImageCommandKind.Squooshing => Resources.GetResource(_ => ImageResources.Body_Command_Squooshing, culture),
 		_ => Resources.GetResource(_ => ImageResources.Body_Command_Memeify, culture)
 	};
 
@@ -68,6 +70,21 @@ public static class ImageCommandDefinitions
 				MinValue = 2, MaxValue = 4
 			}
 		],
+		ImageCommandKind.Squoosh or ImageCommandKind.Squooshing => SquooshOptions(culture),
 		_ => []
 	};
+
+	private static IEnumerable<ApplicationCommandOptionProperties> SquooshOptions(string? culture) =>
+	[
+		new ApplicationCommandOptionProperties(ApplicationCommandOptionType.Integer, ImageCommandNames.Scale,
+			Resources.GetResource(_ => ImageResources.Body_Option_Scale, culture))
+		{
+			MinValue = 1, MaxValue = 100
+		},
+		new ApplicationCommandOptionProperties(ApplicationCommandOptionType.Integer, ImageCommandNames.Strength,
+			Resources.GetResource(_ => ImageResources.Body_Option_Strength, culture))
+		{
+			MinValue = 1, MaxValue = 10
+		}
+	];
 }

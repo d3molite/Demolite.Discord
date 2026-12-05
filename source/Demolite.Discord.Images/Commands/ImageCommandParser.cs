@@ -22,7 +22,9 @@ public static class ImageCommandParser
 			Factor = ReadDouble(options, ImageCommandNames.Factor) ?? command.Factor,
 			Slice = ReadInt(options, ImageCommandNames.Slice) ?? command.Slice,
 			Text = options.GetValueOrDefault(ImageCommandNames.Text, command.Text),
-			Grid = ReadInt(options, ImageCommandNames.Grid) ?? ReadInt(options, ImageCommandNames.GridGerman) ?? command.Grid
+			Grid = ReadInt(options, ImageCommandNames.Grid) ?? ReadInt(options, ImageCommandNames.GridGerman) ?? command.Grid,
+			Scale = ReadInt(options, ImageCommandNames.Scale) ?? command.Scale,
+			Strength = ReadInt(options, ImageCommandNames.Strength) ?? command.Strength
 		};
 		return true;
 	}

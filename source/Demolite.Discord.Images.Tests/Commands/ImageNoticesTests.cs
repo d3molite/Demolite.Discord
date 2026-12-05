@@ -11,6 +11,7 @@ public class ImageNoticesTests
 	[DataRow(ImageErrors.TooLarge, "The image is larger than 25 MB or has more than 300 frames.")]
 	[DataRow(ImageErrors.TooManyFrames, "The image is larger than 25 MB or has more than 300 frames.")]
 	[DataRow(ImageErrors.NotAnimated, "This command needs an animated image.")]
+	[DataRow(ImageErrors.NotStill, "This command needs a still image.")]
 	[DataRow(ImageErrors.InvalidOption, "An option is outside its allowed range.")]
 	[DataRow(ImageErrors.DownloadFailed, "The image could not be downloaded or read.")]
 	[DataRow(ImageErrors.Unreadable, "The image could not be downloaded or read.")]

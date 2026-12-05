@@ -6,17 +6,19 @@ Users edit the newest image in a channel with slash commands. The bot posts the 
 
 The commands are available in every configured guild.
 
-| Command | Effect | Animated only |
+| Command | Effect | Works on |
 |---|---|---|
-| `/waaw` | Mirrors the left half onto the right half | no |
-| `/woow` | Mirrors the right half onto the left half | no |
-| `/haah` | Mirrors the top half onto the bottom half | no |
-| `/hooh` | Mirrors the bottom half onto the top half | no |
-| `/reverse` | Plays the animation backwards | yes |
-| `/gifspeed factor` | Changes the playback speed | yes |
-| `/needsmorejpeg` | Makes the image look badly compressed | no |
-| `/mandala [slice]` | Builds a mandala from one eighth of the image | no |
-| `/memeify text [grid]` | Builds a name meme grid from the image halves | no |
+| `/waaw` | Mirrors the left half onto the right half | any image |
+| `/woow` | Mirrors the right half onto the left half | any image |
+| `/haah` | Mirrors the top half onto the bottom half | any image |
+| `/hooh` | Mirrors the bottom half onto the top half | any image |
+| `/reverse` | Plays the animation backwards | animations only |
+| `/gifspeed factor` | Changes the playback speed | animations only |
+| `/needsmorejpeg` | Makes the image look badly compressed | any image |
+| `/mandala [slice]` | Builds a mandala from one eighth of the image | any image |
+| `/memeify text [grid]` | Builds a name meme grid from the image halves | any image |
+| `/squoosh [scale] [strength]` | Squeezes the image with content aware scaling | any image |
+| `/squooshing [scale] [strength]` | Animates the squeezing step by step | still images only |
 
 ## Finding the image
 
@@ -95,9 +97,25 @@ The commands are available in every configured guild.
 11. The whole grid, including the borders, is at most 2000 pixels wide.
 12. Animations are processed frame by frame. All panels play together.
 
+### Squoosh
+1. One squoosh pass removes rows and columns of the least noticeable pixels, so width and height shrink by a percentage. Then the image is stretched back to its original size.
+2. The option `scale` is 1 to 100. Without it, 25 is used. A pass removes `scale ÷ 2` percent, so 100 removes 50 percent.
+3. The option `strength` is 1 to 10. Without it, 2 is used.
+4. Still images get `strength` passes, each removing `scale ÷ 2` percent.
+5. Animations get 2 passes per frame, each removing `scale ÷ 2` percent. The strength does not apply to animations.
+
+### Squooshing
+1. Only still images are accepted.
+2. The image is first scaled down to at most 640 pixels wide, keeping the aspect ratio.
+3. The first frame is the unchanged image.
+4. Every following frame applies one more squoosh pass to the frame before it. A pass removes `scale ÷ 2 ÷ 10` percent.
+5. There are `strength × 10` squooshed frames after the first frame.
+6. Each frame is shown for 50 ms.
+7. The animation plays once and stops on the last frame.
+
 ## Output
 
-1. Animated images, including animated WebP, are posted as GIF.
+1. Animated images, including animated WebP, are posted as GIF. `/squooshing` always posts a GIF.
 2. Still images keep their format. WebP becomes PNG. `/needsmorejpeg` always posts still images as JPG. `/memeify` always posts still images as PNG.
 3. The edited image is posted publicly in the channel.
 
@@ -106,8 +124,8 @@ The commands are available in every configured guild.
 The user gets a private notice when:
 1. no image is found in the last 10 messages
 2. the image is larger than 25 MB or has more than 300 frames
-3. the command needs an animated image and the image is not animated
-4. the gif speed factor is outside 0.1 to 10, the mandala slice is outside 1 to 8, or the memeify grid is outside 2 to 4
+3. the command needs an animated image and the image is not animated, or the command needs a still image and the image is animated
+4. the gif speed factor is outside 0.1 to 10, the mandala slice is outside 1 to 8, the memeify grid is outside 2 to 4, the squoosh scale is outside 1 to 100 or the squoosh strength is outside 1 to 10
 5. the image cannot be downloaded or read
 6. the result is too large to post
 7. the result cannot be posted for another reason

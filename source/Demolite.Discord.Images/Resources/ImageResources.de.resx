@@ -45,6 +45,21 @@
     <data name="Body_Command_Memeify" xml:space="preserve">
         <value>Baut ein Namens-Meme aus dem neuesten Bild</value>
     </data>
+    <data name="Body_Command_Squoosh" xml:space="preserve">
+        <value>Quetscht das neueste Bild mit inhaltsbasierter Skalierung</value>
+    </data>
+    <data name="Body_Command_Squooshing" xml:space="preserve">
+        <value>Animiert das Quetschen des neuesten Bildes Schritt für Schritt</value>
+    </data>
+    <data name="Body_Option_Scale" xml:space="preserve">
+        <value>Wie stark jeder Durchgang quetscht, von 1 bis 100</value>
+    </data>
+    <data name="Body_Option_Strength" xml:space="preserve">
+        <value>Anzahl der Durchgänge, von 1 bis 10</value>
+    </data>
+    <data name="Body_Notice_NotStill" xml:space="preserve">
+        <value>Dieser Befehl braucht ein Standbild.</value>
+    </data>
     <data name="Body_Option_Factor" xml:space="preserve">
         <value>Faktor von 0,1 bis 10, über 1 ist schneller</value>
     </data>

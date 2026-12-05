@@ -137,6 +137,51 @@ namespace Demolite.Discord.Images.Resources {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Squeezes the newest image with content aware scaling.
+        /// </summary>
+        public static string Body_Command_Squoosh {
+            get {
+                return ResourceManager.GetString("Body_Command_Squoosh", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Animates squeezing the newest image step by step.
+        /// </summary>
+        public static string Body_Command_Squooshing {
+            get {
+                return ResourceManager.GetString("Body_Command_Squooshing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to How much each pass squeezes, from 1 to 100.
+        /// </summary>
+        public static string Body_Option_Scale {
+            get {
+                return ResourceManager.GetString("Body_Option_Scale", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Number of passes, from 1 to 10.
+        /// </summary>
+        public static string Body_Option_Strength {
+            get {
+                return ResourceManager.GetString("Body_Option_Strength", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This command needs a still image..
+        /// </summary>
+        public static string Body_Notice_NotStill {
+            get {
+                return ResourceManager.GetString("Body_Notice_NotStill", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Factor from 0.1 to 10, above 1 is faster.
         /// </summary>
         public static string Body_Option_Factor {

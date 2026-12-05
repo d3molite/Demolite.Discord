@@ -8,4 +8,6 @@ public sealed record ImageEffects(
 	ISpeedEffect Speed,
 	IJpegEffect Jpeg,
 	IMandalaEffect Mandala,
-	IMemeEffect Meme);
+	IMemeEffect Meme,
+	ISquooshEffect Squoosh,
+	ISquooshingEffect Squooshing);

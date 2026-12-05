@@ -17,6 +17,10 @@ public sealed class ImageCommandService(
 	private const int MinGrid = 2;
 	private const int MaxGrid = 4;
 	private const int MaxTextLength = 20;
+	private const int MinScale = 1;
+	private const int MaxScale = 100;
+	private const int MinStrength = 1;
+	private const int MaxStrength = 10;
 
 	/// <summary>
 	/// Checks the options, finds and loads the newest image in the channel, applies the command's effect and encodes the result.
@@ -39,6 +43,9 @@ public sealed class ImageCommandService(
 		if (NeedsAnimation(command.Kind) && !image.IsAnimated)
 			return Failure(ImageErrors.NotAnimated, "The command needs an animated image.");
 
+		if (NeedsStillImage(command.Kind) && image.IsAnimated)
+			return Failure(ImageErrors.NotStill, "The command needs a still image.");
+
 		return Result<EncodedImage>.Success(ApplyAndEncode(command, image));
 	}
 
@@ -48,10 +55,14 @@ public sealed class ImageCommandService(
 		ImageCommandKind.Mandala => command.Slice is >= MinSlice and <= MaxSlice,
 		ImageCommandKind.Memeify => command.Grid is >= MinGrid and <= MaxGrid
 			&& command.Text.Trim().Length is > 0 and <= MaxTextLength,
+		ImageCommandKind.Squoosh or ImageCommandKind.Squooshing => command.Scale is >= MinScale and <= MaxScale
+			&& command.Strength is >= MinStrength and <= MaxStrength,
 		_ => true
 	};
 
 	private static bool NeedsAnimation(ImageCommandKind kind) => kind is ImageCommandKind.Reverse or ImageCommandKind.GifSpeed;
+
+	private static bool NeedsStillImage(ImageCommandKind kind) => kind is ImageCommandKind.Squooshing;
 
 	/// <summary>
 	/// Applies the effect of the command and encodes the image in the output format of the command.
@@ -87,6 +98,12 @@ public sealed class ImageCommandService(
 			case ImageCommandKind.Memeify:
 				effects.Meme.Apply(image, command.Text.Trim(), command.Grid);
 				return encoder.Encode(image, StillFormat.Png);
+			case ImageCommandKind.Squoosh:
+				effects.Squoosh.Apply(image, command.Scale, command.Strength);
+				break;
+			case ImageCommandKind.Squooshing:
+				effects.Squooshing.Apply(image, command.Scale, command.Strength);
+				break;
 		}
 
 		return encoder.Encode(image);

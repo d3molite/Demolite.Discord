@@ -10,13 +10,24 @@ public class ImageCommandProviderTests
 	private readonly ImageCommandProvider _provider = new();
 
 	[TestMethod]
-	public void CommandsFor_AnyGuild_ReturnsAllNineImageCommands()
+	public void CommandsFor_AnyGuild_ReturnsAllImageCommands()
 	{
 		var commands = _provider.CommandsFor(Guild(null)).Select(command => command.Name).ToArray();
 
 		CollectionAssert.AreEquivalent(
-			new[] { "waaw", "woow", "haah", "hooh", "reverse", "gifspeed", "needsmorejpeg", "mandala", "memeify" },
+			new[] { "waaw", "woow", "haah", "hooh", "reverse", "gifspeed", "needsmorejpeg", "mandala", "memeify", "squoosh", "squooshing" },
 			commands);
+	}
+
+	[TestMethod]
+	[DataRow("squoosh")]
+	[DataRow("squooshing")]
+	public void CommandsFor_SquooshCommands_HaveOptionalScaleAndStrength(string name)
+	{
+		var command = (SlashCommandProperties)_provider.CommandsFor(Guild(null)).Single(command => command.Name == name);
+
+		CollectionAssert.AreEqual(new[] { "scale", "strength" }, command.Options!.Select(option => option.Name).ToArray());
+		Assert.IsTrue(command.Options!.All(option => option.Required != true));
 	}
 
 	[TestMethod]

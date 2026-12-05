@@ -31,6 +31,9 @@ public static class ImagesServiceExtensions
 		collection.AddSingleton<IMandalaEffect, MandalaEffect>();
 		collection.AddSingleton<IMemeLayout>(_ => new MemeLayout(Random.Shared));
 		collection.AddSingleton<IMemeEffect, MemeEffect>();
+		collection.AddSingleton<ISeamCarver, SeamCarver>();
+		collection.AddSingleton<ISquooshEffect, SquooshEffect>();
+		collection.AddSingleton<ISquooshingEffect, SquooshingEffect>();
 		collection.AddSingleton<ImageEffects>();
 		collection.AddSingleton<IImageCommandService, ImageCommandService>();
 		collection.AddGuildCommands<ImageCommandProvider>();

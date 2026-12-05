@@ -8,6 +8,7 @@ public static class ImageErrors
 	public const string DownloadFailed = "Image.DownloadFailed";
 	public const string Unreadable = "Image.Unreadable";
 	public const string NotAnimated = "Image.NotAnimated";
+	public const string NotStill = "Image.NotStill";
 	public const string InvalidOption = "Image.InvalidOption";
 	public const string ResultTooLarge = "Image.ResultTooLarge";
 	public const string PostFailed = "Image.PostFailed";

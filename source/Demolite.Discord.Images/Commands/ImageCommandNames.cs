@@ -9,6 +9,8 @@ public static class ImageCommandNames
 	public const string Text = "text";
 	public const string Grid = "grid";
 	public const string GridGerman = "raster";
+	public const string Scale = "scale";
+	public const string Strength = "strength";
 
 	public static readonly IReadOnlyDictionary<ImageCommandKind, string> ByKind = new Dictionary<ImageCommandKind, string>
 	{
@@ -20,6 +22,8 @@ public static class ImageCommandNames
 		[ImageCommandKind.GifSpeed] = "gifspeed",
 		[ImageCommandKind.NeedsMoreJpeg] = "needsmorejpeg",
 		[ImageCommandKind.Mandala] = "mandala",
-		[ImageCommandKind.Memeify] = "memeify"
+		[ImageCommandKind.Memeify] = "memeify",
+		[ImageCommandKind.Squoosh] = "squoosh",
+		[ImageCommandKind.Squooshing] = "squooshing"
 	};
 }

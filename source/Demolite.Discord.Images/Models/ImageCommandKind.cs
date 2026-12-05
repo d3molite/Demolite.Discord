@@ -10,5 +10,7 @@ public enum ImageCommandKind
 	GifSpeed,
 	NeedsMoreJpeg,
 	Mandala,
-	Memeify
+	Memeify,
+	Squoosh,
+	Squooshing
 }

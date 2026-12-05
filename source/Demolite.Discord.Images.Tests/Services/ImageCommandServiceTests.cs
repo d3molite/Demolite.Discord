@@ -24,6 +24,8 @@ public class ImageCommandServiceTests
 	private IJpegEffect _jpeg = null!;
 	private IMandalaEffect _mandala = null!;
 	private IMemeEffect _meme = null!;
+	private ISquooshEffect _squoosh = null!;
+	private ISquooshingEffect _squooshing = null!;
 	private ImageCommandService _service = null!;
 
 	[TestInitialize]
@@ -38,13 +40,15 @@ public class ImageCommandServiceTests
 		_jpeg = Substitute.For<IJpegEffect>();
 		_mandala = Substitute.For<IMandalaEffect>();
 		_meme = Substitute.For<IMemeEffect>();
+		_squoosh = Substitute.For<ISquooshEffect>();
+		_squooshing = Substitute.For<ISquooshingEffect>();
 
 		_finder.FindAsync(ChannelId).Returns(Result<ImageSource>.Success(Source));
 		LoadsStill();
 		_encoder.Encode(Arg.Any<LoadedImage>()).Returns(Encoded);
 		_encoder.Encode(Arg.Any<LoadedImage>(), Arg.Any<StillFormat>()).Returns(Encoded);
 
-		var effects = new ImageEffects(_mirror, _reverse, _speed, _jpeg, _mandala, _meme);
+		var effects = new ImageEffects(_mirror, _reverse, _speed, _jpeg, _mandala, _meme, _squoosh, _squooshing);
 		_service = new ImageCommandService(_finder, _loader, _encoder, effects);
 	}
 
@@ -117,6 +121,47 @@ public class ImageCommandServiceTests
 
 		_meme.Received(1).Apply(Arg.Any<LoadedImage>(), "donald", 4);
 		_encoder.Received(1).Encode(Arg.Any<LoadedImage>(), StillFormat.Png);
+	}
+
+	[TestMethod]
+	public async Task RunAsync_Squoosh_UsesScaleAndStrength()
+	{
+		await _service.RunAsync(new ImageCommand(ImageCommandKind.Squoosh) { Scale = 60, Strength = 4 }, ChannelId);
+
+		_squoosh.Received(1).Apply(Arg.Any<LoadedImage>(), 60, 4);
+	}
+
+	[TestMethod]
+	public async Task RunAsync_SquooshingOnStillImage_UsesScaleAndStrength()
+	{
+		await _service.RunAsync(new ImageCommand(ImageCommandKind.Squooshing) { Scale = 60, Strength = 4 }, ChannelId);
+
+		_squooshing.Received(1).Apply(Arg.Any<LoadedImage>(), 60, 4);
+	}
+
+	[TestMethod]
+	public async Task RunAsync_SquooshingOnAnimation_ReturnsNotStill()
+	{
+		LoadsAnimation();
+
+		var result = await _service.RunAsync(new ImageCommand(ImageCommandKind.Squooshing), ChannelId);
+
+		Assert.AreEqual(ImageErrors.NotStill, result.Error!.Code);
+		_squooshing.DidNotReceiveWithAnyArgs().Apply(null!, default, default);
+	}
+
+	[TestMethod]
+	[DataRow(ImageCommandKind.Squoosh, 0, 2)]
+	[DataRow(ImageCommandKind.Squoosh, 101, 2)]
+	[DataRow(ImageCommandKind.Squoosh, 25, 0)]
+	[DataRow(ImageCommandKind.Squoosh, 25, 11)]
+	[DataRow(ImageCommandKind.Squooshing, 0, 2)]
+	[DataRow(ImageCommandKind.Squooshing, 25, 11)]
+	public async Task RunAsync_ScaleOrStrengthOutsideRange_ReturnsInvalidOption(ImageCommandKind kind, int scale, int strength)
+	{
+		var result = await _service.RunAsync(new ImageCommand(kind) { Scale = scale, Strength = strength }, ChannelId);
+
+		Assert.AreEqual(ImageErrors.InvalidOption, result.Error!.Code);
 	}
 
 	[TestMethod]

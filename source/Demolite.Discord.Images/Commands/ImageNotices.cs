@@ -25,6 +25,7 @@ public static class ImageNotices
 		ImageErrors.NotFound => Resources.GetResource(_ => ImageResources.Body_Notice_NotFound, culture),
 		ImageErrors.TooLarge or ImageErrors.TooManyFrames => Resources.GetResource(_ => ImageResources.Body_Notice_TooLarge, culture),
 		ImageErrors.NotAnimated => Resources.GetResource(_ => ImageResources.Body_Notice_NotAnimated, culture),
+		ImageErrors.NotStill => Resources.GetResource(_ => ImageResources.Body_Notice_NotStill, culture),
 		ImageErrors.InvalidOption => Resources.GetResource(_ => ImageResources.Body_Notice_InvalidOption, culture),
 		ImageErrors.ResultTooLarge => Resources.GetResource(_ => ImageResources.Body_Notice_ResultTooLarge, culture),
 		ImageErrors.PostFailed => Resources.GetResource(_ => ImageResources.Body_Notice_PostFailed, culture),

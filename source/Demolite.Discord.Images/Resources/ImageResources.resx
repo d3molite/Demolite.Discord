@@ -45,6 +45,21 @@
     <data name="Body_Command_Memeify" xml:space="preserve">
         <value>Builds a name meme from the newest image</value>
     </data>
+    <data name="Body_Command_Squoosh" xml:space="preserve">
+        <value>Squeezes the newest image with content aware scaling</value>
+    </data>
+    <data name="Body_Command_Squooshing" xml:space="preserve">
+        <value>Animates squeezing the newest image step by step</value>
+    </data>
+    <data name="Body_Option_Scale" xml:space="preserve">
+        <value>How much each pass squeezes, from 1 to 100</value>
+    </data>
+    <data name="Body_Option_Strength" xml:space="preserve">
+        <value>Number of passes, from 1 to 10</value>
+    </data>
+    <data name="Body_Notice_NotStill" xml:space="preserve">
+        <value>This command needs a still image.</value>
+    </data>
     <data name="Body_Option_Factor" xml:space="preserve">
         <value>Factor from 0.1 to 10, above 1 is faster</value>
     </data>
