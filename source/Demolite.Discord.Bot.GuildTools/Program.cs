@@ -1,6 +1,7 @@
 ﻿using Demolite.Discord.BotIdentity.Extensions;
 using Demolite.Discord.Core.Configuration;
 using Demolite.Discord.Feedback.Extensions;
+using Demolite.Discord.Reactions.Extensions;
 using Demolite.Discord.Voice.Extensions;
 using Demolite.Discord.Voice.Modules;
 using Microsoft.Extensions.DependencyInjection;
@@ -23,7 +24,7 @@ var discordConfig = builder.GetDiscordConfig();
 
 builder.Services.AddDiscordGateway(options =>
 	{
-		options.Intents = GatewayIntents.AllNonPrivileged;
+		options.Intents = GatewayIntents.AllNonPrivileged | GatewayIntents.MessageContent;
 		options.Presence = discordConfig.CreatePresence();
 	}
 );
@@ -34,6 +35,7 @@ builder.Services.AddComponentInteractions<ModalInteraction, ModalInteractionCont
 builder.Services.AddComponentInteractions<ButtonInteraction, ButtonInteractionContext>();
 builder.Services.AddVoice();
 builder.Services.AddFeedback();
+builder.Services.AddReactions();
 
 var host = builder.Build();
 host.AddModules(typeof(VoiceChannelRenameButtonModule).Assembly);

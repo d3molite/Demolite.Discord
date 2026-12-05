@@ -5,6 +5,7 @@ using Demolite.Discord.Core.Configuration;
 using Demolite.Discord.Feedback.Extensions;
 using Demolite.Discord.Images.Extensions;
 using Demolite.Discord.Logging.Extensions;
+using Demolite.Discord.Reactions.Extensions;
 using Demolite.Discord.Voice.Extensions;
 using Demolite.Discord.Voice.Modules;
 using Microsoft.Extensions.DependencyInjection;
@@ -46,6 +47,7 @@ builder.Services.AddComponentInteractions<ButtonInteraction, ButtonInteractionCo
 builder.Services.AddVoice();
 builder.Services.AddFeedback();
 builder.Services.AddImages();
+builder.Services.AddReactions();
 
 var host = builder.Build();
 host.AddModules(typeof(VoiceChannelRenameButtonModule).Assembly);

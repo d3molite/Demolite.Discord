@@ -37,6 +37,20 @@ public class GuildConfig
 	public ulong? LogDefault { get; set; }
 
 	public ulong? LogCritical { get; set; }
+
+	public List<ReactionEntry> Reactions { get; set; } = [];
+}
+
+[UsedImplicitly]
+public class ReactionEntry
+{
+	public required string Trigger { get; set; }
+
+	public string? Reply { get; set; }
+
+	public string? Emoji { get; set; }
+
+	public int Chance { get; set; }
 }
 
 [UsedImplicitly]
