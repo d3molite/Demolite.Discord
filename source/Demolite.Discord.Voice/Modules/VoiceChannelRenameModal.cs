@@ -1,12 +1,12 @@
 using Demolite.Discord.Core.Configuration;
 using Demolite.Discord.Core.Extensions;
-using Demolite.Discord.Core.Helpers.Cache;
-using Demolite.Discord.Core.Helpers.Voice;
+using Demolite.Discord.Voice.Cache;
+using Demolite.Discord.Voice.Helpers;
 using NetCord;
 using NetCord.Rest;
 using NetCord.Services.ComponentInteractions;
 
-namespace Demolite.Discord.Core.Bot.Modules;
+namespace Demolite.Discord.Voice.Modules;
 
 public sealed class VoiceChannelRenameModal(
     Dictionary<ulong, GuildConfig> guildConfigs,

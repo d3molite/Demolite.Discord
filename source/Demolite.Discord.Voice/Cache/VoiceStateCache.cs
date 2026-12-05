@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
 using NetCord.Gateway;
 
-namespace Demolite.Discord.Core.Helpers.Cache;
+namespace Demolite.Discord.Voice.Cache;
 
 public sealed class VoiceStateCache
 {

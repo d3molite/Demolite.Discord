@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Demolite.Discord.Core.Helpers.Voice;
+namespace Demolite.Discord.Voice.Helpers;
 
 public static partial class VoiceChannelName
 {

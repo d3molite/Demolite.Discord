@@ -22,6 +22,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\Demolite.Discord.Core\Demolite.Discord.Core.csproj" />
+      <ProjectReference Include="..\Demolite.Discord.Voice\Demolite.Discord.Voice.csproj" />
     </ItemGroup>
 
 </Project>

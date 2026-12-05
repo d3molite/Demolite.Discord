@@ -1,13 +1,14 @@
 using Demolite.Discord.Core.Configuration;
 using Demolite.Discord.Core.Extensions;
-using Demolite.Discord.Core.Helpers.Cache;
-using Demolite.Discord.Core.Helpers.Voice;
+using Demolite.Discord.Voice.Cache;
+using Demolite.Discord.Voice.Extensions;
+using Demolite.Discord.Voice.Helpers;
 using NetCord;
 using NetCord.Gateway;
 using NetCord.Hosting.Gateway;
 using NetCord.Rest;
 
-namespace Demolite.Discord.Core.Bot.Handlers.Voice;
+namespace Demolite.Discord.Voice.Handlers;
 
 public class CustomVoiceChannelHandler(
     Dictionary<ulong, GuildConfig> guildConfigs,

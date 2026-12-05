@@ -1,8 +1,8 @@
 using Demolite.Discord.Core.Configuration;
-using Demolite.Discord.Core.Extensions;
-using Demolite.Discord.Core.Helpers.Cache;
+using Demolite.Discord.Voice.Cache;
+using Demolite.Discord.Voice.Extensions;
 
-namespace Demolite.Discord.Core.Helpers.Voice;
+namespace Demolite.Discord.Voice.Helpers;
 
 public class VoiceChannelRenameAccessChecker(
     Dictionary<ulong, GuildConfig> guildConfigs,

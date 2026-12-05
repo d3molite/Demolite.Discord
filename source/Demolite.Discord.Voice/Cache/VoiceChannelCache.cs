@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace Demolite.Discord.Core.Helpers.Cache;
+namespace Demolite.Discord.Voice.Cache;
 
 public sealed class VoiceChannelCache
 {

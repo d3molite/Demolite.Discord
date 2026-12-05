@@ -87,33 +87,6 @@ namespace Demolite.Discord.Core.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use the button to rename this channel..
-        /// </summary>
-        public static string Body_VoiceRename_Message {
-            get {
-                return ResourceManager.GetString("Body_VoiceRename_Message", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to You must be in this voice channel to rename it..
-        /// </summary>
-        public static string Body_VoiceRename_NotInVoice {
-            get {
-                return ResourceManager.GetString("Body_VoiceRename_NotInVoice", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Channel renamed..
-        /// </summary>
-        public static string Body_VoiceRename_Success {
-            get {
-                return ResourceManager.GetString("Body_VoiceRename_Success", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Feedback from {0} on {1}.
         /// </summary>
         public static string Header_Feedback {
@@ -128,33 +101,6 @@ namespace Demolite.Discord.Core.Resources {
         public static string Header_FeedbackModal {
             get {
                 return ResourceManager.GetString("Header_FeedbackModal", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Rename channel.
-        /// </summary>
-        public static string Header_VoiceRename_Button {
-            get {
-                return ResourceManager.GetString("Header_VoiceRename_Button", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Name.
-        /// </summary>
-        public static string Header_VoiceRename_Input {
-            get {
-                return ResourceManager.GetString("Header_VoiceRename_Input", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Rename channel.
-        /// </summary>
-        public static string Header_VoiceRename_Modal {
-            get {
-                return ResourceManager.GetString("Header_VoiceRename_Modal", resourceCulture);
             }
         }
     }

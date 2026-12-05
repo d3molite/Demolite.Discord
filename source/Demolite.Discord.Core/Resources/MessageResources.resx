@@ -18,24 +18,6 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-    <data name="Body_VoiceRename_Message" xml:space="preserve">
-    <value>Use the button to rename this channel.</value>
-    </data>
-        <data name="Header_VoiceRename_Button" xml:space="preserve">
-        <value>Rename channel</value>
-    </data>
-        <data name="Header_VoiceRename_Modal" xml:space="preserve">
-        <value>Rename channel</value>
-    </data>
-        <data name="Header_VoiceRename_Input" xml:space="preserve">
-        <value>Name</value>
-    </data>
-        <data name="Body_VoiceRename_NotInVoice" xml:space="preserve">
-        <value>You must be in this voice channel to rename it.</value>
-    </data>
-        <data name="Body_VoiceRename_Success" xml:space="preserve">
-        <value>Channel renamed.</value>
-    </data>
     <data name="Body_FeedbackCommandDescription" xml:space="preserve">
         <value>Send feedback to the server team</value>
     </data>

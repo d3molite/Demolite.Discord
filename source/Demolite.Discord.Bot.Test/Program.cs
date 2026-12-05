@@ -1,11 +1,10 @@
 ﻿using Demolite.Discord.Core.Bot.Handlers;
-using Demolite.Discord.Core.Bot.Modules;
 using Demolite.Discord.Core.Configuration;
-using Demolite.Discord.Core.Extensions;
 using Demolite.Discord.Core.Helpers.Cache;
-using Demolite.Discord.Core.Helpers.Voice;
 using Demolite.Discord.Core.Interfaces;
 using Demolite.Discord.Core.Services;
+using Demolite.Discord.Voice.Extensions;
+using Demolite.Discord.Voice.Modules;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using NetCord;
@@ -46,7 +45,7 @@ builder.Services.AddGatewayHandler<UserBanRemoveHandler>();
 
 builder.Services.AddComponentInteractions<ModalInteraction, ModalInteractionContext>();
 builder.Services.AddComponentInteractions<ButtonInteraction, ButtonInteractionContext>();
-builder.Services.RegisterVoiceServices();
+builder.Services.AddVoice();
 
 var host = builder.Build();
 host.AddModules(typeof(VoiceChannelRenameButtonModule).Assembly);

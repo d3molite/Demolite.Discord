@@ -1,9 +1,9 @@
 using Demolite.Discord.Core.Configuration;
-using Demolite.Discord.Core.Extensions;
-using Demolite.Discord.Core.Helpers.Cache;
+using Demolite.Discord.Voice.Cache;
+using Demolite.Discord.Voice.Extensions;
 using NetCord.Rest;
 
-namespace Demolite.Discord.Core.Helpers.Voice;
+namespace Demolite.Discord.Voice.Helpers;
 
 public sealed class VoiceChannelCleaner(
     Dictionary<ulong, GuildConfig> guildConfigs,

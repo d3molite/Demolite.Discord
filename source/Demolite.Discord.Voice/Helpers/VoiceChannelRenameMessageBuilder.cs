@@ -1,9 +1,9 @@
 using Demolite.Discord.Core.Extensions;
-using Demolite.Discord.Core.Resources;
+using Demolite.Discord.Voice.Resources;
 using NetCord;
 using NetCord.Rest;
 
-namespace Demolite.Discord.Core.Helpers.Voice;
+namespace Demolite.Discord.Voice.Helpers;
 
 public class VoiceChannelRenameMessageBuilder
 {
@@ -12,24 +12,24 @@ public class VoiceChannelRenameMessageBuilder
     public const string InputId = "name";
     
     public static InteractionCallbackProperties NotInVoice(string? culture)
-        => Ephemeral(MessageResources.ResourceManager.GetResource(_ => MessageResources.Body_VoiceRename_NotInVoice, culture));
+        => Ephemeral(VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Body_VoiceRename_NotInVoice, culture));
 
     public static InteractionCallbackProperties Success(string? culture)
-        => Ephemeral(MessageResources.ResourceManager.GetResource(_ => MessageResources.Body_VoiceRename_Success, culture));
+        => Ephemeral(VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Body_VoiceRename_Success, culture));
 
     private static InteractionCallbackProperties Ephemeral(string content)
         => InteractionCallback.Message(new InteractionMessageProperties { Content = content, Flags = MessageFlags.Ephemeral });
 
     public static MessageProperties Create(string? culture) => new()
     {
-        Content = MessageResources.ResourceManager.GetResource(_ => MessageResources.Body_VoiceRename_Message, culture),
+        Content = VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Body_VoiceRename_Message, culture),
         Components =
         [
             new ActionRowProperties(
             [
                 new ButtonProperties(
                     ButtonId,
-                    MessageResources.ResourceManager.GetResource(_ => MessageResources.Header_VoiceRename_Button, culture),
+                    VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Header_VoiceRename_Button, culture),
                     ButtonStyle.Primary)
             ])
         ]
@@ -37,10 +37,10 @@ public class VoiceChannelRenameMessageBuilder
     
     public static ModalProperties CreateModal(string? culture, string currentName) => new(
         ModalId,
-        MessageResources.ResourceManager.GetResource(_ => MessageResources.Header_VoiceRename_Modal, culture),
+        VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Header_VoiceRename_Modal, culture),
         [
             new LabelProperties(
-                MessageResources.ResourceManager.GetResource(_ => MessageResources.Header_VoiceRename_Input, culture),
+                VoiceResources.ResourceManager.GetResource(_ => VoiceResources.Header_VoiceRename_Input, culture),
                 new TextInputProperties(InputId, TextInputStyle.Short)
                 {
                     Value = currentName,
