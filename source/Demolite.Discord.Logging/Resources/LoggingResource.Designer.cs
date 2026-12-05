@@ -454,6 +454,24 @@ namespace Demolite.Discord.Logging.Resources {
                 return ResourceManager.GetString("Body_NicknameResetFailed", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Feedback failed.
+        /// </summary>
+        public static string Header_FeedbackFailed {
+            get {
+                return ResourceManager.GetString("Header_FeedbackFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Feedback from user {0} could not be posted. Reason: {1}.
+        /// </summary>
+        public static string Body_FeedbackFailed {
+            get {
+                return ResourceManager.GetString("Body_FeedbackFailed", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Channel created.

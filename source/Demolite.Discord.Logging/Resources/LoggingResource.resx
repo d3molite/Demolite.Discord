@@ -159,4 +159,10 @@
     <data name="Body_NicknameResetFailed" xml:space="preserve">
         <value>The nickname could not be reset. Reason: {0}</value>
     </data>
+    <data name="Header_FeedbackFailed" xml:space="preserve">
+        <value>Feedback failed</value>
+    </data>
+    <data name="Body_FeedbackFailed" xml:space="preserve">
+        <value>Feedback from user {0} could not be posted. Reason: {1}</value>
+    </data>
 </root>

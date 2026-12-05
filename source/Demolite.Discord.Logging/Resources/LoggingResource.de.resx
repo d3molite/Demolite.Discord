@@ -152,4 +152,10 @@
     <data name="Body_NicknameResetFailed" xml:space="preserve">
         <value>Der Nickname konnte nicht zurückgesetzt werden. Grund: {0}</value>
     </data>
+    <data name="Header_FeedbackFailed" xml:space="preserve">
+        <value>Feedback fehlgeschlagen</value>
+    </data>
+    <data name="Body_FeedbackFailed" xml:space="preserve">
+        <value>Feedback von {0} konnte nicht gepostet werden. Grund: {1}</value>
+    </data>
 </root>

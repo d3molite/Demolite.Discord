@@ -165,6 +165,18 @@ public partial class LoggingService
 	}
 
 	/// <summary>
+	/// Logs in the critical log channel that the user's feedback could not be posted, with the reason.
+	/// </summary>
+	public Task LogFeedbackFailed(ulong guildId, User user, string reason)
+	{
+		var culture = GetLoggingCulture(guildId);
+
+		return LogCritical(guildId, [RedEmbed(Field(
+			Resources.GetResource(_ => LoggingResource.Header_FeedbackFailed, culture),
+			Resources.GetResource(_ => LoggingResource.Body_FeedbackFailed, culture).Format(user.EmbedUser(), reason)))]);
+	}
+
+	/// <summary>
 	/// Creates a red embed with the fields.
 	/// </summary>
 	private static EmbedProperties RedEmbed(params EmbedFieldProperties[] fields)

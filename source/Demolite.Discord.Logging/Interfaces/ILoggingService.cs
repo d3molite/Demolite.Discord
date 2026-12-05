@@ -71,4 +71,9 @@ public interface ILoggingService
 	/// Logs in the critical log channel that spam messages of the user in the channel could not be deleted, with the reason.
 	/// </summary>
 	public Task LogSpamDeletionFailed(ulong guildId, User user, ulong channelId, string reason);
+
+	/// <summary>
+	/// Logs in the critical log channel that the user's feedback could not be posted, with the reason.
+	/// </summary>
+	public Task LogFeedbackFailed(ulong guildId, User user, string reason);
 }

@@ -236,6 +236,29 @@ public class LoggingServiceTests
 		Assert.AreEqual(new Color(0xFF0000), LoggedEmbed().Color);
 	}
 
+	[TestMethod]
+	public async Task LogFeedbackFailed_AnyFailure_LogsUserAndReasonInRed()
+	{
+		var user = Message().ByAuthor(500, "Alice").Build().Author;
+
+		await _service.LogFeedbackFailed(LoggedGuildId, user, "Missing Access");
+
+		CollectionAssert.AreEqual(
+			new[] { "Feedback from user Alice (<@500>) could not be posted. Reason: Missing Access" },
+			LoggedFieldValues());
+		Assert.AreEqual(new Color(0xFF0000), LoggedEmbed().Color);
+	}
+
+	[TestMethod]
+	public async Task LogFeedbackFailed_AnyFailure_SendsToCriticalChannel()
+	{
+		var user = Message().ByAuthor(500, "Alice").Build().Author;
+
+		await _service.LogFeedbackFailed(LoggedGuildId, user, "Missing Access");
+
+		await _repository.Received(1).SendMessageAsync(CriticalChannelId, Arg.Any<MessageProperties>());
+	}
+
 	private static TestMessageBuilder Message()
 		=> new TestMessageBuilder().InGuild(LoggedGuildId).InChannel(MessageChannelId).WithId(MessageId);
 
