@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Demolite.Discord.Bot.Dads",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Demolite.Discord.Voice", "Demolite.Discord.Voice\Demolite.Discord.Voice.csproj", "{41EA5258-475F-41B2-92D5-88DAA9F8FB44}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Demolite.Discord.Feedback", "Demolite.Discord.Feedback\Demolite.Discord.Feedback.csproj", "{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -103,6 +105,18 @@ Global
 		{41EA5258-475F-41B2-92D5-88DAA9F8FB44}.Release|x64.Build.0 = Release|Any CPU
 		{41EA5258-475F-41B2-92D5-88DAA9F8FB44}.Release|x86.ActiveCfg = Release|Any CPU
 		{41EA5258-475F-41B2-92D5-88DAA9F8FB44}.Release|x86.Build.0 = Release|Any CPU
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}.Debug|x64.Build.0 = Debug|Any CPU
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}.Debug|x86.Build.0 = Debug|Any CPU
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}.Release|x64.ActiveCfg = Release|Any CPU
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}.Release|x64.Build.0 = Release|Any CPU
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}.Release|x86.ActiveCfg = Release|Any CPU
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -114,5 +128,6 @@ Global
 		{D68C421A-7E86-4B69-A0EA-B60C78698EB8} = {587A31CA-1162-4CD6-B3AE-2FF268266297}
 		{B7ABAECB-19B5-4A02-8AA2-341F47854C8A} = {587A31CA-1162-4CD6-B3AE-2FF268266297}
 		{41EA5258-475F-41B2-92D5-88DAA9F8FB44} = {E4D9073D-2763-4394-B2C0-B82F28F9BC10}
+		{1C88EB38-B1FC-4AC8-8F95-6CD668649F16} = {E4D9073D-2763-4394-B2C0-B82F28F9BC10}
 	EndGlobalSection
 EndGlobal

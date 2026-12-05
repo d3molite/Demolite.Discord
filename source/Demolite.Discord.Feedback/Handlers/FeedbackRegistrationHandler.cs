@@ -2,7 +2,7 @@ using Demolite.Discord.Core.Configuration;
 using NetCord.Gateway;
 using NetCord.Hosting.Gateway;
 
-namespace Demolite.Discord.Core.Bot.Handlers.Feedback;
+namespace Demolite.Discord.Feedback.Handlers;
 
 public class FeedbackRegistrationHandler(
     GatewayClient client,

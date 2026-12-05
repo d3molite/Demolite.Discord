@@ -1,10 +1,10 @@
 using System.Resources;
 using Demolite.Discord.Core.Extensions;
-using Demolite.Discord.Core.Resources;
+using Demolite.Discord.Feedback.Resources;
 using NetCord;
 using NetCord.Rest;
 
-namespace Demolite.Discord.Core.Bot.Handlers.Feedback;
+namespace Demolite.Discord.Feedback.Handlers;
 
 public static class FeedbackCommand
 {
@@ -15,18 +15,18 @@ public static class FeedbackCommand
     private const int MaxChunkLength = 1000;
     private const int MaxMessageLength = 4000;
 
-    private static ResourceManager Resources => MessageResources.ResourceManager;
+    private static ResourceManager Resources => FeedbackResources.ResourceManager;
 
     public static SlashCommandProperties CreateProperties(string? culture) =>
-        new(Name, Resources.GetResource(_ => MessageResources.Body_FeedbackCommandDescription, culture));
+        new(Name, Resources.GetResource(_ => FeedbackResources.Body_FeedbackCommandDescription, culture));
 
     public static ModalProperties CreateModal(string? culture) =>
         new(
             ModalId,
-            Resources.GetResource(_ => MessageResources.Header_FeedbackModal, culture),
+            Resources.GetResource(_ => FeedbackResources.Header_FeedbackModal, culture),
             [
                 new LabelProperties(
-                    Resources.GetResource(_ => MessageResources.Body_FeedbackOptionDescription, culture),
+                    Resources.GetResource(_ => FeedbackResources.Body_FeedbackOptionDescription, culture),
                     new TextInputProperties(TextInputId, TextInputStyle.Paragraph)
                     {
                         Required = true,
@@ -48,7 +48,7 @@ public static class FeedbackCommand
 
         return new MessageProperties
         {
-            Content = Resources.GetResource(_ => MessageResources.Header_Feedback, culture)
+            Content = Resources.GetResource(_ => FeedbackResources.Header_Feedback, culture)
                 .Format($"<@{userId}>", DateTime.Now.ToString("dd.MM.yyyy")),
             Embeds = chunks.Select((chunk, i) => CreateChunkEmbed(chunk, i + 1, chunks.Count)).ToList(),
             AllowedMentions = AllowedMentionsProperties.None

@@ -2,19 +2,19 @@ using System.Diagnostics.CodeAnalysis;
 using System.Resources;
 using Demolite.Discord.Core.Configuration;
 using Demolite.Discord.Core.Extensions;
-using Demolite.Discord.Core.Resources;
+using Demolite.Discord.Feedback.Resources;
 using NetCord;
 using NetCord.Gateway;
 using NetCord.Hosting.Gateway;
 using NetCord.Rest;
 
-namespace Demolite.Discord.Core.Bot.Handlers.Feedback;
+namespace Demolite.Discord.Feedback.Handlers;
 
 public class FeedbackInteractionHandler(
     GatewayClient client,
     Dictionary<ulong, GuildConfig> guildConfigs) : IInteractionCreateGatewayHandler
 {
-    private static ResourceManager Resources => MessageResources.ResourceManager;
+    private static ResourceManager Resources => FeedbackResources.ResourceManager;
 
     public async ValueTask HandleAsync(Interaction interaction)
     {
@@ -47,7 +47,7 @@ public class FeedbackInteractionHandler(
 
         await modal.SendResponseAsync(InteractionCallback.Message(new InteractionMessageProperties
         {
-            Content = Resources.GetResource(_ => MessageResources.Body_FeedbackThanks, config.LoggingCulture),
+            Content = Resources.GetResource(_ => FeedbackResources.Body_FeedbackThanks, config.LoggingCulture),
             Flags = MessageFlags.Ephemeral
         }));
     }

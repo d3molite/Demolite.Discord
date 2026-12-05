@@ -1,6 +1,6 @@
 ﻿using Demolite.Discord.Core.Bot.Handlers;
 using Demolite.Discord.Core.Configuration;
-using Demolite.Discord.Core.Extensions;
+using Demolite.Discord.Feedback.Extensions;
 using Demolite.Discord.Voice.Extensions;
 using Demolite.Discord.Voice.Modules;
 using Microsoft.Extensions.DependencyInjection;
@@ -33,7 +33,7 @@ builder.Services.AddGatewayHandler<NicknameChangeHandler>();
 builder.Services.AddComponentInteractions<ModalInteraction, ModalInteractionContext>();
 builder.Services.AddComponentInteractions<ButtonInteraction, ButtonInteractionContext>();
 builder.Services.AddVoice();
-builder.Services.RegisterFeedbackServices();
+builder.Services.AddFeedback();
 
 var host = builder.Build();
 host.AddModules(typeof(VoiceChannelRenameButtonModule).Assembly);

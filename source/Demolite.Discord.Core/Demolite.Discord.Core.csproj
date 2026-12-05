@@ -24,10 +24,6 @@
         <Generator>PublicResXFileCodeGenerator</Generator>
         <LastGenOutput>UnitResource.Designer.cs</LastGenOutput>
       </EmbeddedResource>
-      <EmbeddedResource Update="Resources\MessageResources.resx">
-        <Generator>PublicResXFileCodeGenerator</Generator>
-        <LastGenOutput>MessageResources.Designer.cs</LastGenOutput>
-      </EmbeddedResource>
     </ItemGroup>
 
     <ItemGroup>
@@ -40,11 +36,6 @@
         <DesignTime>True</DesignTime>
         <AutoGen>True</AutoGen>
         <DependentUpon>UnitResource.resx</DependentUpon>
-      </Compile>
-      <Compile Update="Resources\MessageResources.Designer.cs">
-        <DesignTime>True</DesignTime>
-        <AutoGen>True</AutoGen>
-        <DependentUpon>MessageResources.resx</DependentUpon>
       </Compile>
     </ItemGroup>
 
