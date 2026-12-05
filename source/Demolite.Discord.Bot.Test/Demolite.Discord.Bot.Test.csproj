@@ -22,6 +22,7 @@
       <ProjectReference Include="..\Demolite.Discord.BotIdentity\Demolite.Discord.BotIdentity.csproj" />
       <ProjectReference Include="..\Demolite.Discord.Core\Demolite.Discord.Core.csproj" />
       <ProjectReference Include="..\Demolite.Discord.Feedback\Demolite.Discord.Feedback.csproj" />
+      <ProjectReference Include="..\Demolite.Discord.Images\Demolite.Discord.Images.csproj" />
       <ProjectReference Include="..\Demolite.Discord.Logging\Demolite.Discord.Logging.csproj" />
       <ProjectReference Include="..\Demolite.Discord.Voice\Demolite.Discord.Voice.csproj" />
     </ItemGroup>

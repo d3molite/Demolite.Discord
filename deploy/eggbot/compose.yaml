@@ -1,0 +1,13 @@
+services:
+  demolite.discord.bot.eggbot:
+    image: hub.demolite.de/bots/eggbot
+    container_name: eggbot
+    restart: unless-stopped
+    build:
+      context: ../../source
+      dockerfile: ./Demolite.Discord.Bot.EggBot/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - "./config/appsettings.json:/app/appsettings.json"
