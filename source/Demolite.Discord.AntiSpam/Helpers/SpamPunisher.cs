@@ -1,3 +1,4 @@
+using Demolite.Discord.AntiSpam.Interfaces;
 using Demolite.Discord.Logging.Interfaces;
 using NetCord;
 using NetCord.Gateway;
@@ -6,7 +7,7 @@ using Serilog;
 
 namespace Demolite.Discord.AntiSpam.Helpers;
 
-public class SpamPunisher(RestClient restClient, ILoggingService loggingService)
+public class SpamPunisher(RestClient restClient, ILoggingService loggingService) : ISpamPunisher
 {
 	private const int MaxBulkDeleteSize = 100;
 

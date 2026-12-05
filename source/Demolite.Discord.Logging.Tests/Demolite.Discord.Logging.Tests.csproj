@@ -18,6 +18,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\Demolite.Discord.Logging\Demolite.Discord.Logging.csproj" />
+      <ProjectReference Include="..\Demolite.Discord.TestBase\Demolite.Discord.TestBase.csproj" />
     </ItemGroup>
 
 </Project>

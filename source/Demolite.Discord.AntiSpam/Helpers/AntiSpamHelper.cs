@@ -1,10 +1,11 @@
+using Demolite.Discord.AntiSpam.Interfaces;
 using Demolite.Discord.Core.Configuration;
 using NetCord.Gateway;
 using Serilog;
 
 namespace Demolite.Discord.AntiSpam.Helpers;
 
-public class AntiSpamHelper(GuildConfig[] guildConfigs, SpamPunisher punisher)
+public class AntiSpamHelper(GuildConfig[] guildConfigs, ISpamPunisher punisher, TimeProvider timeProvider)
 {
 	private const int MaxMessagesPerUser = 10;
 
@@ -13,17 +14,18 @@ public class AntiSpamHelper(GuildConfig[] guildConfigs, SpamPunisher punisher)
 
 	private readonly object _lock = new();
 	private readonly Dictionary<GuildUser, List<Message>> _recentMessages = [];
-	private readonly Dictionary<GuildUser, List<Message>> _pendingPunishments = [];
+	private readonly Dictionary<GuildUser, PendingPunishment> _pendingPunishments = [];
 
 	private readonly HashSet<ulong> _honeyPots = [..guildConfigs.Select(x => x.GuardConfig?.HoneyPotChannelId).OfType<ulong>()];
 
 	/// <summary>
 	/// Tracks the message and starts a single punishment per user as soon as spam is detected.
+	/// Only the repeated messages are deleted. Returns the started punishment, or a completed task when none started.
 	/// </summary>
-	public void CheckForSpam(Message message)
+	public Task CheckForSpam(Message message)
 	{
 		if (message.GuildId is not { } guildId || IsExcluded(message))
-			return;
+			return Task.CompletedTask;
 
 		lock (_lock)
 		{
@@ -31,22 +33,24 @@ public class AntiSpamHelper(GuildConfig[] guildConfigs, SpamPunisher punisher)
 
 			if (_pendingPunishments.TryGetValue(key, out var pending))
 			{
-				pending.Add(message);
-				return;
+				if (pending.Matches(message))
+					pending.Messages.Add(message);
+
+				return Task.CompletedTask;
 			}
 
-			var recent = GetRecentMessages(key);
-			recent.Add(message);
+			var recent = Track(key, message);
 
-			if (recent.Count > MaxMessagesPerUser)
-				recent.RemoveAt(0);
-
-			if (!IsSpam(recent))
-				return;
+			if (!TryFindSpamPatterns(message, recent, out var patterns))
+				return Task.CompletedTask;
 
 			_recentMessages.Remove(key);
-			_pendingPunishments[key] = recent;
-			_ = PunishAfterDelayAsync(key, message.Author, recent);
+
+			var punishment = new PendingPunishment(patterns);
+			punishment.Messages.AddRange(recent.Where(tracked => tracked.Id == message.Id || punishment.Matches(tracked)));
+			_pendingPunishments[key] = punishment;
+
+			return PunishAfterDelayAsync(key, message.Author, punishment);
 		}
 	}
 
@@ -57,7 +61,7 @@ public class AntiSpamHelper(GuildConfig[] guildConfigs, SpamPunisher punisher)
 	{
 		lock (_lock)
 		{
-			var oldestAllowed = DateTimeOffset.UtcNow - MessageLifetime;
+			var oldestAllowed = timeProvider.GetUtcNow() - MessageLifetime;
 
 			foreach (var (key, messages) in _recentMessages)
 			{
@@ -69,21 +73,21 @@ public class AntiSpamHelper(GuildConfig[] guildConfigs, SpamPunisher punisher)
 		}
 	}
 
-	private async Task PunishAfterDelayAsync(GuildUser key, NetCord.User user, List<Message> pending)
+	private async Task PunishAfterDelayAsync(GuildUser key, NetCord.User user, PendingPunishment punishment)
 	{
 		try
 		{
 			// Collect messages which arrive while the spam is still running.
-			await Task.Delay(DeleteDelay);
+			await Task.Delay(DeleteDelay, timeProvider);
 
 			await punisher.TimeOutAsync(key.GuildId, user);
 
-			var batch = TakeUnhandledMessages(key, pending);
+			var batch = TakeUnhandledMessages(key, punishment.Messages);
 
 			while (batch.Length > 0)
 			{
 				await punisher.DeleteMessagesAsync(batch);
-				batch = TakeUnhandledMessages(key, pending);
+				batch = TakeUnhandledMessages(key, punishment.Messages);
 			}
 
 			Log.Information("Spam detected by {User}", user);
@@ -111,16 +115,42 @@ public class AntiSpamHelper(GuildConfig[] guildConfigs, SpamPunisher punisher)
 		}
 	}
 
-	private List<Message> GetRecentMessages(GuildUser key)
+	/// <summary>
+	/// Adds the message to the tracked messages of the user and drops the oldest beyond the limit.
+	/// </summary>
+	private List<Message> Track(GuildUser key, Message message)
 	{
-		if (_recentMessages.TryGetValue(key, out var messages))
-			return messages;
+		if (!_recentMessages.TryGetValue(key, out var recent))
+			recent = _recentMessages[key] = [];
 
-		return _recentMessages[key] = [];
+		recent.Add(message);
+
+		if (recent.Count > MaxMessagesPerUser)
+			recent.RemoveAt(0);
+
+		return recent;
 	}
 
-	private bool IsSpam(List<Message> messages)
-		=> messages.Any(x => _honeyPots.Contains(x.ChannelId)) || SpamDetector.IsSpam(messages);
+	/// <summary>
+	/// Finds what to punish: the patterns of a honeypot message, or a pattern repeated too often in the tracked messages.
+	/// </summary>
+	private bool TryFindSpamPatterns(Message message, List<Message> recent, out IReadOnlyCollection<SpamPattern> patterns)
+	{
+		if (_honeyPots.Contains(message.ChannelId))
+		{
+			patterns = SpamPattern.From(message).ToList();
+			return true;
+		}
+
+		if (SpamDetector.TryDetect(recent, out var pattern))
+		{
+			patterns = [pattern];
+			return true;
+		}
+
+		patterns = [];
+		return false;
+	}
 
 	private bool IsExcluded(Message message)
 	{
@@ -130,4 +160,14 @@ public class AntiSpamHelper(GuildConfig[] guildConfigs, SpamPunisher punisher)
 	}
 
 	private readonly record struct GuildUser(ulong GuildId, ulong UserId);
+
+	private sealed class PendingPunishment(IReadOnlyCollection<SpamPattern> patterns)
+	{
+		public List<Message> Messages { get; } = [];
+
+		/// <summary>
+		/// Tells whether the message repeats one of the punished patterns.
+		/// </summary>
+		public bool Matches(Message message) => patterns.Any(pattern => pattern.Matches(message));
+	}
 }

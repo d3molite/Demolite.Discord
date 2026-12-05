@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using NetCord.Gateway;
 
 namespace Demolite.Discord.AntiSpam.Helpers;
@@ -7,37 +8,15 @@ public static class SpamDetector
 	private const int MaxIdenticalMessages = 5;
 
 	/// <summary>
-	/// Checks whether the messages contain too many identical texts, attachments or stickers.
+	/// Finds a text, attachment set or sticker that is repeated too often in the messages.
 	/// </summary>
-	public static bool IsSpam(IReadOnlyCollection<Message> messages)
-		=> HasRepeatedContent(messages)
-			|| HasRepeatedAttachments(messages)
-			|| HasRepeatedStickers(messages);
-
-	private static bool HasRepeatedContent(IEnumerable<Message> messages)
+	public static bool TryDetect(IReadOnlyCollection<Message> messages, [NotNullWhen(true)] out SpamPattern? pattern)
 	{
-		var withContent = messages.Where(x => !string.IsNullOrEmpty(x.Content));
+		pattern = messages
+			.SelectMany(SpamPattern.From)
+			.Distinct()
+			.FirstOrDefault(candidate => messages.Count(candidate.Matches) > MaxIdenticalMessages);
 
-		return HasDuplicates(withContent, x => x.Content);
+		return pattern is not null;
 	}
-
-	private static bool HasRepeatedAttachments(IEnumerable<Message> messages)
-	{
-		var withAttachments = messages.Where(x => x.Attachments.Count > 0);
-
-		return HasDuplicates(withAttachments, GetAttachmentKey);
-	}
-
-	private static bool HasRepeatedStickers(IEnumerable<Message> messages)
-	{
-		var withStickers = messages.Where(x => x.Stickers.Count > 0);
-
-		return HasDuplicates(withStickers, x => x.Stickers[0].Id);
-	}
-
-	private static string GetAttachmentKey(Message message)
-		=> string.Join("", message.Attachments.Select(x => x.FileName));
-
-	private static bool HasDuplicates<TKey>(IEnumerable<Message> messages, Func<Message, TKey> keySelector)
-		=> messages.GroupBy(keySelector).Any(group => group.Count() > MaxIdenticalMessages);
 }

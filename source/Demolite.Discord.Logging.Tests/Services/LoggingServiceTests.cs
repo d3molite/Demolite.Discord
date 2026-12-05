@@ -2,6 +2,7 @@ using Demolite.Discord.Core.Configuration;
 using Demolite.Discord.Logging.Cache;
 using Demolite.Discord.Logging.Interfaces;
 using Demolite.Discord.Logging.Services;
+using Demolite.Discord.TestBase;
 using NetCord.Rest;
 using NSubstitute;
 
@@ -111,7 +112,7 @@ public class LoggingServiceTests
 	[TestMethod]
 	public async Task LogMessageUpdated_MessageNotInCache_LogsAuthorUnknownOriginalNewTextAndLink()
 	{
-		var edited = TestMessages.Create(GuardedGuildId, MessageChannelId, MessageId, "new text", "Alice");
+		var edited = Message().ByAuthor(500, "Alice").WithContent("new text").Build();
 
 		await _service.LogMessageUpdated(edited);
 
@@ -129,14 +130,17 @@ public class LoggingServiceTests
 	[TestMethod]
 	public async Task LogMessageUpdated_MessageNotInCache_CachesMessageForNextEdit()
 	{
-		var firstEdit = TestMessages.Create(GuardedGuildId, MessageChannelId, MessageId, "first text");
-		var secondEdit = TestMessages.Create(GuardedGuildId, MessageChannelId, MessageId, "second text");
+		var firstEdit = Message().WithContent("first text").Build();
+		var secondEdit = Message().WithContent("second text").Build();
 
 		await _service.LogMessageUpdated(firstEdit);
 		await _service.LogMessageUpdated(secondEdit);
 
 		Assert.AreEqual("first text", LoggedFieldValues()[1]);
 	}
+
+	private static TestMessageBuilder Message()
+		=> new TestMessageBuilder().InGuild(GuardedGuildId).InChannel(MessageChannelId).WithId(MessageId);
 
 	/// <summary>
 	/// Returns the field values of the last embed handed to the message builder.
