@@ -1,10 +1,10 @@
-using Demolite.Discord.Core.Interfaces;
+using Demolite.Discord.Logging.Interfaces;
 using NetCord;
 using NetCord.Gateway;
 using NetCord.Rest;
 using Serilog;
 
-namespace Demolite.Discord.Core.Helpers.AntiSpam;
+namespace Demolite.Discord.AntiSpam.Helpers;
 
 public class SpamPunisher(RestClient restClient, ILoggingService loggingService)
 {

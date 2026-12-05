@@ -2,7 +2,7 @@ using Demolite.Discord.Core.Configuration;
 using NetCord.Gateway;
 using Serilog;
 
-namespace Demolite.Discord.Core.Helpers.AntiSpam;
+namespace Demolite.Discord.AntiSpam.Helpers;
 
 public class AntiSpamHelper(GuildConfig[] guildConfigs, SpamPunisher punisher)
 {

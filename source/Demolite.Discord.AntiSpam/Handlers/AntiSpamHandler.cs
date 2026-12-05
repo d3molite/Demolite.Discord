@@ -1,11 +1,11 @@
+using Demolite.Discord.AntiSpam.Helpers;
 using Demolite.Discord.Core.Configuration;
-using Demolite.Discord.Core.Helpers.AntiSpam;
-using Demolite.Discord.Core.Interfaces;
+using Demolite.Discord.Logging.Interfaces;
 using NetCord.Gateway;
 using NetCord.Hosting.Gateway;
 using NetCord.Rest;
 
-namespace Demolite.Discord.Core.Bot.Handlers;
+namespace Demolite.Discord.AntiSpam.Handlers;
 
 public class AntiSpamHandler : IMessageCreateGatewayHandler
 {

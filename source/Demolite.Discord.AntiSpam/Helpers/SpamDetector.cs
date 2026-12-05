@@ -1,6 +1,6 @@
 using NetCord.Gateway;
 
-namespace Demolite.Discord.Core.Helpers.AntiSpam;
+namespace Demolite.Discord.AntiSpam.Helpers;
 
 public static class SpamDetector
 {
