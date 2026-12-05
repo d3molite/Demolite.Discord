@@ -12,9 +12,6 @@ namespace Demolite.Discord.Logging.Services;
 
 public partial class LoggingService
 {
-	private static readonly TimeSpan RecentEditWindow = TimeSpan.FromMinutes(5);
-
-
 	public async Task LogMessageDeleted(ulong guildId, ulong channelId, ulong messageId)
 	{
 		var culture = GetLoggingCulture(guildId);
@@ -156,9 +153,6 @@ public partial class LoggingService
 	{
 		if (!cache.TryGet(editedMessage.ChannelId, editedMessage.Id, out var originalMessage))
 		{
-			if (!IsRecentEdit(editedMessage))
-				return;
-
 			await LogCritical(editedMessage.GuildId!.Value, [MessageEditedEmbed(editedMessage)]);
 			cache.Add(editedMessage);
 			return;
@@ -170,12 +164,6 @@ public partial class LoggingService
 		await LogCritical(editedMessage.GuildId!.Value, [MessageEditedEmbed(editedMessage, originalMessage)]);
 		cache.Replace(editedMessage);
 	}
-
-	/// <summary>
-	/// Checks whether the message was edited within the allowed edit window.
-	/// </summary>
-	private static bool IsRecentEdit(Message message)
-		=> message.EditedAt is { } editedAt && DateTimeOffset.UtcNow - editedAt <= RecentEditWindow;
 
 	private EmbedProperties MessageEditedEmbed(Message editedMessage, Message? originalMessage = null)
 	{

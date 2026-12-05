@@ -15,7 +15,8 @@ public class LoggingServiceTests
 	private const ulong UnknownGuildId = 3;
 	private const ulong DefaultChannelId = 10;
 	private const ulong CriticalChannelId = 20;
-	private const ulong DeletedInChannelId = 55;
+	private const ulong MessageChannelId = 55;
+	private const ulong MessageId = 99;
 
 	private ILogChannelRepository _repository = null!;
 	private ILogMessageBuilder _messageBuilder = null!;
@@ -88,10 +89,10 @@ public class LoggingServiceTests
 	[TestMethod]
 	public async Task LogMessageDeleted_MessageNotInCache_LogsContentUnknownWithChannel()
 	{
-		await _service.LogMessageDeleted(GuardedGuildId, DeletedInChannelId, 99);
+		await _service.LogMessageDeleted(GuardedGuildId, MessageChannelId, MessageId);
 
 		CollectionAssert.AreEqual(
-			new[] { $"A message was deleted in <#{DeletedInChannelId}> but the content could not be retrieved from cache." },
+			new[] { $"A message was deleted in <#{MessageChannelId}> but the content could not be retrieved from cache." },
 			LoggedFieldValues());
 	}
 
@@ -100,16 +101,49 @@ public class LoggingServiceTests
 	{
 		_guardedGuild.LoggingCulture = "de";
 
-		await _service.LogMessageDeleted(GuardedGuildId, DeletedInChannelId, 99);
+		await _service.LogMessageDeleted(GuardedGuildId, MessageChannelId, MessageId);
 
 		CollectionAssert.AreEqual(
-			new[] { $"Eine Nachricht wurde in <#{DeletedInChannelId}> gelöscht, aber der Inhalt konnte nicht aus dem Cache geladen werden." },
+			new[] { $"Eine Nachricht wurde in <#{MessageChannelId}> gelöscht, aber der Inhalt konnte nicht aus dem Cache geladen werden." },
 			LoggedFieldValues());
 	}
 
+	[TestMethod]
+	public async Task LogMessageUpdated_MessageNotInCache_LogsAuthorUnknownOriginalNewTextAndLink()
+	{
+		var edited = TestMessages.Create(GuardedGuildId, MessageChannelId, MessageId, "new text", "Alice");
+
+		await _service.LogMessageUpdated(edited);
+
+		CollectionAssert.AreEqual(
+			new[]
+			{
+				"A message by user Alice (<@500>) has been edited.",
+				"The content could not be retrieved from cache.",
+				"new text",
+				$"[Link to message](https://discord.com/channels/{GuardedGuildId}/{MessageChannelId}/{MessageId})"
+			},
+			LoggedFieldValues());
+	}
+
+	[TestMethod]
+	public async Task LogMessageUpdated_MessageNotInCache_CachesMessageForNextEdit()
+	{
+		var firstEdit = TestMessages.Create(GuardedGuildId, MessageChannelId, MessageId, "first text");
+		var secondEdit = TestMessages.Create(GuardedGuildId, MessageChannelId, MessageId, "second text");
+
+		await _service.LogMessageUpdated(firstEdit);
+		await _service.LogMessageUpdated(secondEdit);
+
+		Assert.AreEqual("first text", LoggedFieldValues()[1]);
+	}
+
+	/// <summary>
+	/// Returns the field values of the last embed handed to the message builder.
+	/// </summary>
 	private List<string?> LoggedFieldValues()
 	{
-		var embed = (EmbedProperties)_messageBuilder.ReceivedCalls().Single().GetArguments()[0]!;
+		var embed = (EmbedProperties)_messageBuilder.ReceivedCalls().Last().GetArguments()[0]!;
 		return embed.Fields!.Select(field => field.Value).ToList();
 	}
 }
