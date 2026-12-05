@@ -3,6 +3,7 @@ using Demolite.Discord.Logging.Handlers;
 using Demolite.Discord.Logging.Interfaces;
 using Demolite.Discord.Logging.Services;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using NetCord.Hosting.Gateway;
 
 namespace Demolite.Discord.Logging.Extensions;
@@ -14,6 +15,8 @@ public static class LoggingServiceExtensions
 	/// </summary>
 	public static void AddModerationLogging(this IServiceCollection collection)
 	{
+		collection.TryAddSingleton(TimeProvider.System);
+		collection.AddSingleton<ILogMessageBuilder, LogMessageBuilder>();
 		collection.AddSingleton<ChannelMessageCache>();
 		collection.AddGatewayHandler<MessageCreateHandler>();
 		collection.AddSingleton<ILoggingService, LoggingService>();

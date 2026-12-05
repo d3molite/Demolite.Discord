@@ -2,7 +2,6 @@ using System.Resources;
 using Demolite.Discord.Core.Configuration;
 using Demolite.Discord.Core.Extensions;
 using Demolite.Discord.Logging.Cache;
-using Demolite.Discord.Logging.Extensions;
 using Demolite.Discord.Logging.Interfaces;
 using Demolite.Discord.Logging.Resources;
 using NetCord;
@@ -17,31 +16,36 @@ public partial class LoggingService(
 	RestClient restClient,
 	GatewayClient gatewayClient,
 	Dictionary<ulong, GuildConfig> guildConfigs,
-	ChannelMessageCache cache
+	ChannelMessageCache cache,
+	ILogMessageBuilder messageBuilder
 ) : ILoggingService
 {
 	private static ResourceManager Resources => LoggingResource.ResourceManager;
 
-	public async Task LogDefault(ulong guildId, EmbedProperties[] embed)
+	public Task LogDefault(ulong guildId, EmbedProperties[] embed)
+		=> SendLogAsync(guildId, false, embed);
+
+	public Task LogCritical(ulong guildId, EmbedProperties[] embed)
+		=> SendLogAsync(guildId, true, embed);
+
+	/// <summary>
+	/// Builds the log messages for the embeds and posts them to the default or critical log channel of the guild.
+	/// </summary>
+	private async Task SendLogAsync(ulong guildId, bool isCritical, EmbedProperties[] embeds)
 	{
-		var channelId = GetLoggingChannelId(guildId, false);
+		var channelId = GetLoggingChannelId(guildId, isCritical);
 		var channel = await restClient.GetChannelAsync(channelId);
 
-		if (channel is TextChannel textChannel)
-			await textChannel.SendMessageAsync(embed.CreateLogMessage());
-		else
+		if (channel is not TextChannel textChannel)
+		{
 			Log.Error("Logging channel with id '{ChannelId}' is not a text channel", channelId);
-	}
+			return;
+		}
 
-	public async Task LogCritical(ulong guildId, EmbedProperties[] embed)
-	{
-		var channelId = GetLoggingChannelId(guildId, true);
-		var channel = await restClient.GetChannelAsync(channelId);
+		var culture = GetLoggingCulture(guildId);
 
-		if (channel is TextChannel textChannel)
-			await textChannel.SendMessageAsync(embed.CreateLogMessage());
-		else
-			Log.Error("Logging channel with id '{ChannelId}' is not a text channel", channelId);
+		foreach (var message in embeds.SelectMany(embed => messageBuilder.Build(embed, culture)))
+			await textChannel.SendMessageAsync(message);
 	}
 
 	private ulong GetLoggingChannelId(ulong guildId, bool isCritical)

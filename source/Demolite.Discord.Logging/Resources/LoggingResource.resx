@@ -123,4 +123,7 @@
     <data name="Body_MessagesDeletedBulk_NotFound" xml:space="preserve">
         <value>{0} additional messages were deleted in channel &lt;#{1}&gt;, but could not be retrieved from cache.</value>
     </data>
+    <data name="Body_NoText" xml:space="preserve">
+        <value>no text</value>
+    </data>
 </root>

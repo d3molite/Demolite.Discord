@@ -346,6 +346,15 @@ namespace Demolite.Discord.Logging.Resources {
                 return ResourceManager.GetString("Header_UserUnbanned", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to no text.
+        /// </summary>
+        public static string Body_NoText {
+            get {
+                return ResourceManager.GetString("Body_NoText", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Channel created.

@@ -12,7 +12,7 @@ public partial class LoggingService
 	public async Task LogUserBanned(ulong guildId, User user, RestGuild? syncGuild = null)
 	{
 		var culture = GetLoggingCulture(guildId);
-		await LogCritical(guildId, [UserBannedEmbed(culture, user, syncGuild).CreateLogEmbed()]);
+		await LogCritical(guildId, [UserBannedEmbed(culture, user, syncGuild)]);
 	}
 
 	private EmbedProperties UserBannedEmbed(string? culture, User user, RestGuild? syncGuild = null)
@@ -47,7 +47,7 @@ public partial class LoggingService
 	public async Task LogUserUnbanned(ulong guildId, User user, RestGuild? syncGuild = null)
 	{
 		var culture = GetLoggingCulture(guildId);
-		await LogCritical(guildId, [UserUnbannedEmbed(culture, user, syncGuild).CreateLogEmbed()]);
+		await LogCritical(guildId, [UserUnbannedEmbed(culture, user, syncGuild)]);
 	}
 	
 	private EmbedProperties UserUnbannedEmbed(string? culture, User user, RestGuild? syncGuild = null)
@@ -81,7 +81,7 @@ public partial class LoggingService
 	public Task LogUserTimedOut(ulong guildId, User user)
 	{
 		var culture = GetLoggingCulture(guildId);
-		return LogCritical(guildId, [UserTimedOutEmbed(culture, user).CreateLogEmbed()]);
+		return LogCritical(guildId, [UserTimedOutEmbed(culture, user)]);
 	}
 
 	private EmbedProperties UserTimedOutEmbed(string? culture, User user)
@@ -105,7 +105,7 @@ public partial class LoggingService
 	public Task LogUserJoined(ulong guildId, User user)
 	{
 		var culture = GetLoggingCulture(guildId);
-		return LogDefault(guildId, [UserJoinedEmbed(culture, user).CreateLogEmbed()]);
+		return LogDefault(guildId, [UserJoinedEmbed(culture, user)]);
 	}
 	
 	private EmbedProperties UserJoinedEmbed(string? culture, User user)
@@ -134,7 +134,7 @@ public partial class LoggingService
 	public Task LogUserLeft(ulong guildId, User user)
 	{
 		var culture = GetLoggingCulture(guildId);
-		return LogDefault(guildId, [UserLeftEmbed(culture, user).CreateLogEmbed()]);
+		return LogDefault(guildId, [UserLeftEmbed(culture, user)]);
 	}
 
 	

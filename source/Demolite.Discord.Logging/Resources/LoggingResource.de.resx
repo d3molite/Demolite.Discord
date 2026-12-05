@@ -116,4 +116,7 @@
     <data name="Body_MessagesDeletedBulk_NotFound" xml:space="preserve">
         <value>{0} weitere Nachrichten wurden in Kanal &lt;#{1}&gt; gelöscht, konnten jedoch nicht aus dem Cache abgerufen werden.</value>
     </data>
+    <data name="Body_NoText" xml:space="preserve">
+        <value>kein Text</value>
+    </data>
 </root>
