@@ -35,4 +35,4 @@ An entry with neither a reply text nor an emoji is ignored. A warning is written
 
 ## Bots
 
-GuildTools and EggBot both offer this feature. Each bot has its own entries per guild.
+EggBot offers this feature. The bot needs the Message Content intent, which Discord does not grant to GuildTools because of its size.

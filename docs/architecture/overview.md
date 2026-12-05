@@ -7,7 +7,7 @@ Each host is a separate bot with its own Discord token. A host picks the feature
 | Host | Features |
 |---|---|
 | GuildGuard | Logging, Anti-Spam, Ban Sync, Bot Identity |
-| GuildTools | Voice Channels, Feedback, Reactions, Bot Identity |
+| GuildTools | Voice Channels, Feedback, Bot Identity |
 | EggBot | Image Commands, Reactions, Bot Identity |
 | Test | All features, for manual testing on Discord |
 
