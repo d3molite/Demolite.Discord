@@ -131,4 +131,16 @@
     <data name="Body_SpamDeletionFailed" xml:space="preserve">
         <value>Spam-Nachrichten von {0} in &lt;#{1}&gt; konnten nicht gelöscht werden. Grund: {2}</value>
     </data>
+    <data name="Body_UserUnbanned_Sync" xml:space="preserve">
+        <value>Entbann-Synchronisation von Server: {0}</value>
+    </data>
+    <data name="Header_SyncFailed" xml:space="preserve">
+        <value>Synchronisation fehlgeschlagen</value>
+    </data>
+    <data name="Body_BanSyncFailed" xml:space="preserve">
+        <value>Der Bann von {0} aus {1} konnte nicht synchronisiert werden. Grund: {2}</value>
+    </data>
+    <data name="Body_UnbanSyncFailed" xml:space="preserve">
+        <value>Die Entbannung von {0} aus {1} konnte nicht synchronisiert werden. Grund: {2}</value>
+    </data>
 </root>

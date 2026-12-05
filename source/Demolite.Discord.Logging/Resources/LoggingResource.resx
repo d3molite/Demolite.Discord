@@ -138,4 +138,16 @@
     <data name="Body_SpamDeletionFailed" xml:space="preserve">
         <value>Spam messages by user {0} in &lt;#{1}&gt; could not be deleted. Reason: {2}</value>
     </data>
+    <data name="Body_UserUnbanned_Sync" xml:space="preserve">
+        <value>Unban synced from Guild: {0}</value>
+    </data>
+    <data name="Header_SyncFailed" xml:space="preserve">
+        <value>Sync failed</value>
+    </data>
+    <data name="Body_BanSyncFailed" xml:space="preserve">
+        <value>The ban of user {0} from {1} could not be synced. Reason: {2}</value>
+    </data>
+    <data name="Body_UnbanSyncFailed" xml:space="preserve">
+        <value>The unban of user {0} from {1} could not be synced. Reason: {2}</value>
+    </data>
 </root>

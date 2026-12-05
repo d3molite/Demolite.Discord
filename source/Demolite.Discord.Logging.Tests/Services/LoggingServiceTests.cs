@@ -166,6 +166,43 @@ public class LoggingServiceTests
 		Assert.AreEqual(new Color(0xFF0000), LoggedEmbed().Color);
 	}
 
+	[TestMethod]
+	public async Task LogUserBannedBySync_AnyOrigin_LogsBanAndOrigin()
+	{
+		var user = Message().ByAuthor(500, "Alice").Build().Author;
+
+		await _service.LogUserBannedBySync(GuardedGuildId, user, "Alpha");
+
+		CollectionAssert.AreEqual(
+			new[] { "User Alice (<@500>) has been banned from the server.", "Ban synced from Guild: Alpha" },
+			LoggedFieldValues());
+	}
+
+	[TestMethod]
+	public async Task LogUserUnbannedBySync_AnyOrigin_LogsUnbanAndOrigin()
+	{
+		var user = Message().ByAuthor(500, "Alice").Build().Author;
+
+		await _service.LogUserUnbannedBySync(GuardedGuildId, user, "Alpha");
+
+		CollectionAssert.AreEqual(
+			new[] { "User Alice (<@500>) has been unbanned.", "Unban synced from Guild: Alpha" },
+			LoggedFieldValues());
+	}
+
+	[TestMethod]
+	public async Task LogBanSyncFailed_AnyFailure_LogsUserOriginAndReasonInRed()
+	{
+		var user = Message().ByAuthor(500, "Alice").Build().Author;
+
+		await _service.LogBanSyncFailed(GuardedGuildId, user, "Alpha", "Missing Permissions");
+
+		CollectionAssert.AreEqual(
+			new[] { "The ban of user Alice (<@500>) from Alpha could not be synced. Reason: Missing Permissions" },
+			LoggedFieldValues());
+		Assert.AreEqual(new Color(0xFF0000), LoggedEmbed().Color);
+	}
+
 	private static TestMessageBuilder Message()
 		=> new TestMessageBuilder().InGuild(GuardedGuildId).InChannel(MessageChannelId).WithId(MessageId);
 

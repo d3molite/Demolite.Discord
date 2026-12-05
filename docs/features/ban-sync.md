@@ -2,6 +2,8 @@
 
 Bans and unbans in one configured guild are copied to all other configured guilds.
 
+The name of the original guild is its name in Discord. If Discord cannot provide it, the name from the configuration is used.
+
 ## Ban
 
 1. A user is banned in a configured guild. This includes bans given by the bot.

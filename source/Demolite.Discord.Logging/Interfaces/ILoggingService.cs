@@ -16,9 +16,35 @@ public interface ILoggingService
 
 	public Task LogMessageUpdated(Message editedMessage);
 	
-	public Task LogUserBanned(ulong guildId, User user, RestGuild? syncGuild = null);
-	
-	public Task LogUserUnbanned(ulong guildId, User user, RestGuild? syncGuild = null);
+	/// <summary>
+	/// Logs in the critical log channel that the user was banned in the guild.
+	/// </summary>
+	public Task LogUserBanned(ulong guildId, User user);
+
+	/// <summary>
+	/// Logs in the critical log channel that the user was banned in the guild by ban sync from the original guild.
+	/// </summary>
+	public Task LogUserBannedBySync(ulong guildId, User user, string originGuildName);
+
+	/// <summary>
+	/// Logs in the critical log channel that the user was unbanned in the guild.
+	/// </summary>
+	public Task LogUserUnbanned(ulong guildId, User user);
+
+	/// <summary>
+	/// Logs in the critical log channel that the user was unbanned in the guild by ban sync from the original guild.
+	/// </summary>
+	public Task LogUserUnbannedBySync(ulong guildId, User user, string originGuildName);
+
+	/// <summary>
+	/// Logs in the critical log channel of the guild that the ban from the original guild could not be synced, with the reason.
+	/// </summary>
+	public Task LogBanSyncFailed(ulong guildId, User user, string originGuildName, string reason);
+
+	/// <summary>
+	/// Logs in the critical log channel of the guild that the unban from the original guild could not be synced, with the reason.
+	/// </summary>
+	public Task LogUnbanSyncFailed(ulong guildId, User user, string originGuildName, string reason);
 
 	public Task LogUserJoined(ulong guildId, User user);
 

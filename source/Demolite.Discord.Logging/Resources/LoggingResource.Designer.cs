@@ -391,6 +391,42 @@ namespace Demolite.Discord.Logging.Resources {
                 return ResourceManager.GetString("Body_SpamDeletionFailed", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Unban synced from Guild: {0}.
+        /// </summary>
+        public static string Body_UserUnbanned_Sync {
+            get {
+                return ResourceManager.GetString("Body_UserUnbanned_Sync", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sync failed.
+        /// </summary>
+        public static string Header_SyncFailed {
+            get {
+                return ResourceManager.GetString("Header_SyncFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The ban of user {0} from {1} could not be synced. Reason: {2}.
+        /// </summary>
+        public static string Body_BanSyncFailed {
+            get {
+                return ResourceManager.GetString("Body_BanSyncFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The unban of user {0} from {1} could not be synced. Reason: {2}.
+        /// </summary>
+        public static string Body_UnbanSyncFailed {
+            get {
+                return ResourceManager.GetString("Body_UnbanSyncFailed", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Channel created.

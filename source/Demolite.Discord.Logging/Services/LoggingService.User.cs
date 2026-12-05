@@ -9,74 +9,87 @@ namespace Demolite.Discord.Logging.Services;
 
 public partial class LoggingService
 {
-	public async Task LogUserBanned(ulong guildId, User user, RestGuild? syncGuild = null)
+	/// <summary>
+	/// Logs in the critical log channel that the user was banned in the guild.
+	/// </summary>
+	public Task LogUserBanned(ulong guildId, User user)
 	{
 		var culture = GetLoggingCulture(guildId);
-		await LogCritical(guildId, [UserBannedEmbed(culture, user, syncGuild)]);
+		return LogCritical(guildId, [RedEmbed(UserBannedField(user, culture))]);
 	}
 
-	private EmbedProperties UserBannedEmbed(string? culture, User user, RestGuild? syncGuild = null)
-	{
-		List<EmbedFieldProperties> fields =
-		[
-			new()
-			{
-				Name = Resources.GetResource(_ => LoggingResource.Header_UserBanned, culture),
-				Value = Resources.GetResource(_ => LoggingResource.Body_UserBanned, culture)
-					.Format(user.EmbedUser()),
-				Inline = false
-			}
-		];
-		
-		if (syncGuild != null)
-			fields.Add(new EmbedFieldProperties()
-			{
-				Name = Resources.GetResource(_ => LoggingResource.Header_UserBanned_Sync, culture),
-				Value = Resources.GetResource(_ => LoggingResource.Body_UserBanned_Sync, culture).Format(syncGuild.Name),
-				Inline = false,
-			});
-		
-		return new EmbedProperties
-		{
-			Fields = fields.ToArray(),
-			Color = new Color(0xFF0000)
-		};
-	}
-	
-
-	public async Task LogUserUnbanned(ulong guildId, User user, RestGuild? syncGuild = null)
+	/// <summary>
+	/// Logs in the critical log channel that the user was banned in the guild by ban sync from the original guild.
+	/// </summary>
+	public Task LogUserBannedBySync(ulong guildId, User user, string originGuildName)
 	{
 		var culture = GetLoggingCulture(guildId);
-		await LogCritical(guildId, [UserUnbannedEmbed(culture, user, syncGuild)]);
+
+		return LogCritical(guildId, [RedEmbed(
+			UserBannedField(user, culture),
+			Field(
+				Resources.GetResource(_ => LoggingResource.Header_UserBanned_Sync, culture),
+				Resources.GetResource(_ => LoggingResource.Body_UserBanned_Sync, culture).Format(originGuildName)))]);
 	}
-	
-	private EmbedProperties UserUnbannedEmbed(string? culture, User user, RestGuild? syncGuild = null)
+
+	/// <summary>
+	/// Logs in the critical log channel that the user was unbanned in the guild.
+	/// </summary>
+	public Task LogUserUnbanned(ulong guildId, User user)
 	{
-		List<EmbedFieldProperties> fields =
-		[
-			new()
-			{
-				Name = Resources.GetResource(_ => LoggingResource.Header_UserUnbanned, culture),
-				Value = Resources.GetResource(_ => LoggingResource.Body_UserUnbanned, culture)
-					.Format(user.EmbedUser()),
-				Inline = false
-			}
-		];
-		
-		if (syncGuild != null)
-			fields.Add(new EmbedFieldProperties()
-			{
-				Name = Resources.GetResource(_ => LoggingResource.Header_UserBanned_Sync, culture),
-				Value = Resources.GetResource(_ => LoggingResource.Body_UserBanned_Sync, culture).Format(syncGuild.Name),
-				Inline = false
-			});
-		
-		return new EmbedProperties
-		{
-			Fields = fields.ToArray(),
-			Color = new Color(0xFF0000)
-		};
+		var culture = GetLoggingCulture(guildId);
+		return LogCritical(guildId, [RedEmbed(UserUnbannedField(user, culture))]);
 	}
+
+	/// <summary>
+	/// Logs in the critical log channel that the user was unbanned in the guild by ban sync from the original guild.
+	/// </summary>
+	public Task LogUserUnbannedBySync(ulong guildId, User user, string originGuildName)
+	{
+		var culture = GetLoggingCulture(guildId);
+
+		return LogCritical(guildId, [RedEmbed(
+			UserUnbannedField(user, culture),
+			Field(
+				Resources.GetResource(_ => LoggingResource.Header_UserBanned_Sync, culture),
+				Resources.GetResource(_ => LoggingResource.Body_UserUnbanned_Sync, culture).Format(originGuildName)))]);
+	}
+
+	/// <summary>
+	/// Logs in the critical log channel of the guild that the ban from the original guild could not be synced, with the reason.
+	/// </summary>
+	public Task LogBanSyncFailed(ulong guildId, User user, string originGuildName, string reason)
+	{
+		var culture = GetLoggingCulture(guildId);
+
+		return LogCritical(guildId, [RedEmbed(Field(
+			Resources.GetResource(_ => LoggingResource.Header_SyncFailed, culture),
+			Resources.GetResource(_ => LoggingResource.Body_BanSyncFailed, culture)
+				.Format(user.EmbedUser(), originGuildName, reason)))]);
+	}
+
+	/// <summary>
+	/// Logs in the critical log channel of the guild that the unban from the original guild could not be synced, with the reason.
+	/// </summary>
+	public Task LogUnbanSyncFailed(ulong guildId, User user, string originGuildName, string reason)
+	{
+		var culture = GetLoggingCulture(guildId);
+
+		return LogCritical(guildId, [RedEmbed(Field(
+			Resources.GetResource(_ => LoggingResource.Header_SyncFailed, culture),
+			Resources.GetResource(_ => LoggingResource.Body_UnbanSyncFailed, culture)
+				.Format(user.EmbedUser(), originGuildName, reason)))]);
+	}
+
+	private static EmbedFieldProperties UserBannedField(User user, string? culture)
+		=> Field(
+			Resources.GetResource(_ => LoggingResource.Header_UserBanned, culture),
+			Resources.GetResource(_ => LoggingResource.Body_UserBanned, culture).Format(user.EmbedUser()));
+
+	private static EmbedFieldProperties UserUnbannedField(User user, string? culture)
+		=> Field(
+			Resources.GetResource(_ => LoggingResource.Header_UserUnbanned, culture),
+			Resources.GetResource(_ => LoggingResource.Body_UserUnbanned, culture).Format(user.EmbedUser()));
 	
 	public Task LogUserTimedOut(ulong guildId, User user)
 	{
@@ -109,9 +122,9 @@ public partial class LoggingService
 	{
 		var culture = GetLoggingCulture(guildId);
 
-		return LogCritical(guildId, [FailureEmbed(
+		return LogCritical(guildId, [RedEmbed(Field(
 			Resources.GetResource(_ => LoggingResource.Header_TimeoutFailed, culture),
-			Resources.GetResource(_ => LoggingResource.Body_TimeoutFailed, culture).Format(user.EmbedUser(), reason))]);
+			Resources.GetResource(_ => LoggingResource.Body_TimeoutFailed, culture).Format(user.EmbedUser(), reason)))]);
 	}
 
 	/// <summary>
@@ -121,21 +134,23 @@ public partial class LoggingService
 	{
 		var culture = GetLoggingCulture(guildId);
 
-		return LogCritical(guildId, [FailureEmbed(
+		return LogCritical(guildId, [RedEmbed(Field(
 			Resources.GetResource(_ => LoggingResource.Header_SpamDeletionFailed, culture),
 			Resources.GetResource(_ => LoggingResource.Body_SpamDeletionFailed, culture)
-				.Format(user.EmbedUser(), channelId, reason))]);
+				.Format(user.EmbedUser(), channelId, reason)))]);
 	}
 
 	/// <summary>
-	/// Creates a red embed with a single field for a failure entry.
+	/// Creates a red embed with the fields.
 	/// </summary>
-	private static EmbedProperties FailureEmbed(string header, string body)
-		=> new()
-		{
-			Fields = [new EmbedFieldProperties { Name = header, Value = body, Inline = false }],
-			Color = new Color(0xFF0000)
-		};
+	private static EmbedProperties RedEmbed(params EmbedFieldProperties[] fields)
+		=> new() { Fields = fields, Color = new Color(0xFF0000) };
+
+	/// <summary>
+	/// Creates a field that is not shown inline.
+	/// </summary>
+	private static EmbedFieldProperties Field(string name, string value)
+		=> new() { Name = name, Value = value, Inline = false };
 
 	public Task LogUserJoined(ulong guildId, User user)
 	{
