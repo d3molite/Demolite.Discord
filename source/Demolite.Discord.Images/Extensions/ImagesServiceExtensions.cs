@@ -1,3 +1,4 @@
+using Demolite.Discord.Images.Effects;
 using Demolite.Discord.Images.Interfaces;
 using Demolite.Discord.Images.Repositories;
 using Demolite.Discord.Images.Services;
@@ -16,5 +17,7 @@ public static class ImagesServiceExtensions
 		collection.AddSingleton<IImageFinder, ImageFinder>();
 		collection.AddHttpClient<IImageDownloadRepository, ImageDownloadRepository>();
 		collection.AddTransient<IImageLoader, ImageLoader>();
+		collection.AddSingleton<IImageEncoder, ImageEncoder>();
+		collection.AddSingleton<IMirrorEffect, MirrorEffect>();
 	}
 }
